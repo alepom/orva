@@ -4,9 +4,11 @@ import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeome
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js'
 import type { Carico } from './carico'
 import { ombraVelata, uni, type Materiali } from './materiali'
+import { tr, voce } from './lingua'
 import type { Motore, Posa, Terna } from './motore'
 export type Veste = 'normale' | 'raggi' | 'esploso'
 const APRI: Record<string, string> = { main_zip: 'apri la zip principale', lid_180: 'ribalta il coperchio', straps_off: 'sgancia le due cinghie', base_zip: 'apri lo sportello in basso', mesh_zip: 'apri la zip della rete', top_zip: 'apri la zip della tasca alta', rear_zip: 'apri la zip sul dorso', elastic: 'non serve aprire lo zaino' }
+const APRI_EN: Record<string, string> = { main_zip: 'open the main zipper', lid_180: 'fold back the lid', straps_off: 'unclip the two straps', base_zip: 'open the bottom hatch', mesh_zip: 'unzip the mesh pocket', top_zip: 'unzip the top pocket', rear_zip: 'open the zipper on the back', elastic: 'no need to open the backpack' }
 /** Di quanto si allontana ogni strato, in metri lungo gli assi dello zaino: serve solo a leggere, non entra nei calcoli. */
 function strato(p: Posa, piano: number): Terna { switch (p.zone) { case 'notebook': return [0, 0, .115]; case 'tablet': return [0, 0, .165]; case 'main': case 'base': return [0, 0, .20 + .075 * piano]; case 'organizer': return [0, 0, -.06]; case 'top': return [0, 0, -.09]; case 'side_l': return [-.14, 0, 0]; case 'side_r': return [.14, 0, 0]; default: return [0, .42, 0] } }
 /** Raggi X, vista esplosa, contorni dell'oggetto scelto e dei suoi ostacoli. */
@@ -40,14 +42,14 @@ export class Ispezione {
   }
   /** Passi in ordine per riprendere un oggetto. */
   passi(p: Posa, pose: Posa[], nome: (id: string) => string) {
-    const v = this.m.vano(p.zone), z = this.m.zaino, a = v.open.split('+').map(k => k === 'lid_180' && z.hinge.axis[0] ? 'ribalta il pannello in avanti' : k === 'straps_off' && z.compressionStrapsY.length < 2 ? 'sgancia la cinghia' : APRI[k] ?? k), o = this.m.ostacoli(p.uid, pose); return [...a, ...o.map(q => `togli ${nome(q.item)}`), v.exit === '+Y' ? (v.frame === 'lid' || v.external ? 'sfila verso l’alto' : 'sfila verso la maniglia') : v.id === 'base' ? 'tira verso di te' : 'solleva dal vano']
+    const v = this.m.vano(p.zone), z = this.m.zaino, a = v.open.split('+').map(k => k === 'lid_180' && z.hinge.axis[0] ? tr('ribalta il pannello in avanti', 'fold the panel forward') : k === 'straps_off' && z.compressionStrapsY.length < 2 ? tr('sgancia la cinghia', 'unclip the strap') : tr(APRI, APRI_EN)[k] ?? k), o = this.m.ostacoli(p.uid, pose); return [...a, ...o.map(q => `${tr('togli', 'take out')} ${nome(q.item)}`), v.exit === '+Y' ? (v.frame === 'lid' || v.external ? tr('sfila verso l’alto', 'slide it up and out') : tr('sfila verso la maniglia', 'slide it out toward the handle')) : v.id === 'base' ? tr('tira verso di te', 'pull it toward you') : tr('solleva dal vano', 'lift it out')]
   }
 }
 /** Punti di ispezione: un pulsante per vano, tenuto sopra il suo centro. */
 export class Punti {
   private p: { b: HTMLButtonElement; o: T.Object3D; c: T.Vector3 }[] = []; private v = new T.Vector3()
   constructor(private box: HTMLElement, c: Carico, m: Motore, scegli: (zona: string) => void) {
-    box.replaceChildren(); for (const z of m.zaino.zones) { const b = document.createElement('button'); b.type = 'button'; const t = document.createElement('span'); t.textContent = z.label.replace(' estesa', ''); b.append(t); b.onclick = () => scegli(z.id); box.append(b); const q = new T.Matrix4().makeTranslation((z.min[0] + z.max[0]) / 2000, (z.min[1] + z.max[1]) / 2000, (z.min[2] + z.max[2]) / 2000); this.p.push({ b, o: c.nodo(z.frame), c: new T.Vector3().setFromMatrixPosition(c.nelNodo(z.id, q)) }) }
+    box.replaceChildren(); for (const z of m.zaino.zones) { const b = document.createElement('button'); b.type = 'button'; const t = document.createElement('span'); t.textContent = voce(z.label); b.append(t); b.onclick = () => scegli(z.id); box.append(b); const q = new T.Matrix4().makeTranslation((z.min[0] + z.max[0]) / 2000, (z.min[1] + z.max[1]) / 2000, (z.min[2] + z.max[2]) / 2000); this.p.push({ b, o: c.nodo(z.frame), c: new T.Vector3().setFromMatrixPosition(c.nelNodo(z.id, q)) }) }
   }
   mostra(si: boolean) { this.box.hidden = !si }
   aggiorna(cam: T.Camera, w: number, h: number) { if (this.box.hidden) return; for (const { b, o, c } of this.p) { this.v.copy(c).applyMatrix4(o.matrixWorld).project(cam); b.style.transform = `translate(${((this.v.x + 1) / 2 * w).toFixed(1)}px, ${((1 - this.v.y) / 2 * h).toFixed(1)}px)` } }

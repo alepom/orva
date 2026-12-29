@@ -5,6 +5,7 @@ import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js'
 import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import type { Carico } from './carico'
 import { gira, type Motore, type Posa, type Terna, type Zaino } from './motore'
+import { tr } from './lingua'
 import { col, dove } from './pannello'
 
 /** Bocche viste da sopra a zaino aperto: rettangolo X, Y e quota Z del piano su cui si legge il puntatore, in mm. */
@@ -64,9 +65,9 @@ export class Trascina {
   private muovi(e: PointerEvent) {
     const p = this.p!; p.x = e.clientX; p.y = e.clientY; if (p.mossa || Math.hypot(p.x - p.x0, p.y - p.y0) < 6) return
     const { u } = this; if (p.da) {
-      const o = u.motore.ostacoli(p.uid, u.pose()); if (o.length) { u.avvisa(`Prima sposta ${o.map(k => col(u.motore.oggetto(k.item))).join(', ')}: sta sopra ${col(u.motore.oggetto(p.item))}.`); return this.fine() }
+      const o = u.motore.ostacoli(p.uid, u.pose()); if (o.length) { u.avvisa(tr(`Prima sposta ${o.map(k => col(u.motore.oggetto(k.item))).join(', ')}: sta sopra ${col(u.motore.oggetto(p.item))}.`, `Move ${o.map(k => col(u.motore.oggetto(k.item))).join(', ')} first: ${o.length > 1 ? 'they’re' : 'it’s'} on top of ${col(u.motore.oggetto(p.item))}.`)); return this.fine() }
     } else { if (!u.aperto() && !u.apri()) return this.fine(); p.uid = u.nuovo(p.item) }
-    p.mossa = true; u.cose.tieni = ''; u.avvisa(''); document.body.classList.add('trascina'); this.passo(); const s = p.da ?? this.finta(p); u.cose.prepara([s]).then(() => { if (this.p === p) return u.cose.afferra(s, u.subito).then(() => { if (this.p !== p && !u.pose().some(q => q.uid === p.uid)) u.cose.lascia(p.uid) }) }).catch(er => { console.error(er); if (this.p === p) { this.annulla(); u.avvisa('Non riesco a scaricare questo oggetto. Riprova.') } })
+    p.mossa = true; u.cose.tieni = ''; u.avvisa(''); document.body.classList.add('trascina'); this.passo(); const s = p.da ?? this.finta(p); u.cose.prepara([s]).then(() => { if (this.p === p) return u.cose.afferra(s, u.subito).then(() => { if (this.p !== p && !u.pose().some(q => q.uid === p.uid)) u.cose.lascia(p.uid) }) }).catch(er => { console.error(er); if (this.p === p) { this.annulla(); u.avvisa(tr('Non riesco a scaricare questo oggetto. Riprova.', 'I can’t download this item. Please try again.')) } })
   }
   /** Posa provvisoria: serve solo a dare un orientamento all'oggetto non ancora sistemato. */
   private finta(p: Presa): Posa { return { uid: p.uid, item: p.item, zone: 'main', orientation: p.verso, min: [0, 100, 60] } }
@@ -79,7 +80,7 @@ export class Trascina {
     u.cose.sopra = p.posto?.zone ?? ''; this.disegna(p.posto)
     // in mano: sul piano appena sopra il bordo, sotto il puntatore
     const r = this.punta(p.x, p.y), s = gira(o.size, p.posto?.orientation ?? p.verso), h = u.cose.bordo() + .08 + s[2] / 2000, t = Math.min(2.6, r.direction.y < -.05 ? (h - r.origin.y) / r.direction.y : 2.6); r.at(Math.max(.25, t), u.cose.mano.p); u.cose.mano.q.copy(u.cose.verso(p.posto ?? { ...(p.da ?? this.finta(p)), orientation: p.verso }))
-    const n = col(o), gir = p.mouse && o.orientations.length > 1 ? ' Premi R per girarlo.' : ''; this.scrivi(!u.aperto() ? 'Apro lo zaino.' : !p.tela ? 'Lascia qui per annullare.' : p.posto ? `Lascia: va ${dove(p.posto.zone)}.${gir}` : b ? `Qui non c’è posto per ${n}.` : p.da ? 'Lascia qui per toglierlo dallo zaino.' : 'Portalo sopra lo zaino.'); return true
+    const n = col(o), gir = p.mouse && o.orientations.length > 1 ? tr(' Premi R per girarlo.', ' Press R to turn it.') : ''; this.scrivi(!u.aperto() ? tr('Apro lo zaino.', 'Opening the backpack.') : !p.tela ? tr('Lascia qui per annullare.', 'Drop here to cancel.') : p.posto ? tr(`Lascia: va ${dove(p.posto.zone)}.`, `Drop it: it goes ${dove(p.posto.zone)}.`) + gir : b ? tr(`Qui non c’è posto per ${n}.`, `There’s no room here for ${n}.`) : p.da ? tr('Lascia qui per toglierlo dallo zaino.', 'Drop here to take it out of the backpack.') : tr('Portalo sopra lo zaino.', 'Bring it over the backpack.')); return true
   }
   private scrivi(t: string) { if (t === this.visto) return; this.visto = t; this.guida.textContent = t; this.guida.hidden = !t }
   /** Suggerimento iniziale, finché non si trascina qualcosa. */
@@ -90,7 +91,7 @@ export class Trascina {
   }
   private lascia() {
     const p = this.p!, { u } = this; if (!p.mossa) { this.fine(); if (p.da) u.clic(p.uid, null); return } this.firma = ''; this.passo(); const { posto, dentro, tela } = p, aperto = u.aperto(); this.fine()
-    if (posto) return u.messo([...u.pose().filter(q => q.uid !== p.uid), posto]); if (!p.da) { u.cose.lascia(p.uid); if (tela && !aperto) u.daSolo(p.item); else if (dentro) u.avvisa(`Lì non c’è posto per ${col(u.motore.oggetto(p.item))}.`); return }
+    if (posto) return u.messo([...u.pose().filter(q => q.uid !== p.uid), posto]); if (!p.da) { u.cose.lascia(p.uid); if (tela && !aperto) u.daSolo(p.item); else if (dentro) u.avvisa(tr(`Lì non c’è posto per ${col(u.motore.oggetto(p.item))}.`, `There’s no room there for ${col(u.motore.oggetto(p.item))}.`)); return }
     if (tela && !dentro) u.tolto(p.uid); else u.annullato()
   }
   annulla() { const p = this.p; if (!p) return; this.fine(); if (!p.mossa) return; if (p.da) this.u.annullato(); else this.u.cose.lascia(p.uid) }

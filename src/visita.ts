@@ -4,6 +4,7 @@ import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js'
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js'
 import type { Carico } from './carico'
 import type { Ispezione } from './ispezione'
+import { tr } from './lingua'
 import type { Motore, Posa, Terna } from './motore'
 import { Passaggi, soglia, type Sosta } from './passaggi'
 import { percorso } from './varchi'
@@ -54,9 +55,9 @@ export class Visita {
   private punta2() { const c = this.u.camera; c.quaternion.setFromEuler(new T.Euler(this.pitch, this.yaw, 0, 'YXZ')) }
 
   entra(sezione = this.u.fermo) {
-    if (this.attiva) return; const { pose, nome } = this.u; this.mete = [{ id: 'panoramica', nome: 'Tutto l’interno' }, ...pose().filter(p => !this.u.motore.vano(p.zone).external).map(p => ({ id: p.uid, uid: p.uid, nome: nome(p) })), { id: 'apertura', nome: 'La zip' }]
+    if (this.attiva) return; const { pose, nome } = this.u; this.mete = [{ id: 'panoramica', nome: tr('Tutto l’interno', 'The whole interior') }, ...pose().filter(p => !this.u.motore.vano(p.zone).external).map(p => ({ id: p.uid, uid: p.uid, nome: nome(p) })), { id: 'apertura', nome: tr('La zip', 'The zipper') }]
     this.mostra = false; this.pas = null; document.body.classList.add('visita'); $('visita').hidden = false; this.bottoni(); this.scrivi(''); $('visita-esci').focus({ preventScroll: true })
-    if (sezione) return this.taglia(this.u.fermo ? 'Hai chiesto meno movimento: ecco lo zaino in sezione, a camera ferma.' : ''); this.fase = 'avvicina'; this.u.prepara('dentro')
+    if (sezione) return this.taglia(this.u.fermo ? tr('Hai chiesto meno movimento: ecco lo zaino in sezione, a camera ferma.', 'You asked for less motion: here’s the backpack cut open, with a still camera.') : ''); this.fase = 'avvicina'; this.u.prepara('dentro')
   }
   /** Vista equivalente a camera ferma: lo zaino tagliato di lato. */
   private taglia(testo: string, uid = '') { this.togliSegni(); this.fase = 'sezione'; this.volo = null; this.qui = uid; this.nota = testo; this.u.sezione(true); this.u.prepara('sezione'); this.bottoni(); this.racconta(); if (uid) this.dopo = () => this.segna(uid); this.u.toccato(true) }
@@ -66,7 +67,7 @@ export class Visita {
     const p = this.u.pose().find(q => q.uid === id); this.nota = ''
     if (this.fase === 'sezione') { if (!p) return this.rientra(id); this.qui = id; this.segna(id); this.bottoni(); this.racconta(); return }
     if (this.fase !== 'dentro' || !this.pas) return; if (this.qui === id && p) { this.mostra = !this.mostra; this.mostra ? this.segna(id) : this.togliSegni(); this.racconta(); return }
-    const s = this.cerca(id); if (!s) return this.taglia(p?.zone === 'top' ? 'Sta nella tasca alta, che è chiusa: da dentro non si vede, quindi ecco la sezione.' : p && /notebook|tablet/.test(p.zone) ? 'Da dentro la custodia lo nasconde: ecco la sezione.' : 'Fra gli oggetti non c’è un punto libero da cui vederlo: ecco la sezione.', id)
+    const s = this.cerca(id); if (!s) return this.taglia(p?.zone === 'top' ? tr('Sta nella tasca alta, che è chiusa: da dentro non si vede, quindi ecco la sezione.', 'It’s in the top pocket, which is closed: you can’t see it from inside, so here’s the cutaway.') : p && /notebook|tablet/.test(p.zone) ? tr('Da dentro la custodia lo nasconde: ecco la sezione.', 'From inside, the sleeve hides it: here’s the cutaway.') : tr('Fra gli oggetti non c’è un punto libero da cui vederlo: ecco la sezione.', 'There’s no free spot among the items to see it from: here’s the cutaway.'), id)
     this.togliSegni(); this.qui = id; this.bottoni(); this.racconta(); this.parti(s, () => { if (this.mostra && p) this.segna(id) })
   }
   private cerca(id: string): Sosta | null { const a = this.pas!; return id === 'panoramica' ? a.panoramica(this.dove) : id === 'apertura' ? a.apertura(this.dove) : a.verso(id, this.dove) }
@@ -94,7 +95,7 @@ export class Visita {
     const { u } = this, c = u.camera; if (this.dopo && u.pronto()) { const f = this.dopo; this.dopo = null; f() }
     if (this.fase === 'avvicina' && !this.volo && u.pronto()) {
       u.radice.updateMatrixWorld(true); this.W = u.cose.quoteMondo('body'); const a = this.W.clone().invert().multiply(u.cose.quoteMondo('lid')).elements; this.pas = new Passaggi(u.motore, u.pose(), u.motore.zaino.hinge.axis[0] ? Math.atan2(a[6], a[5]) : Math.atan2(a[2], a[0])); this.dove = this.soglia; const s = this.pas.praticabile ? this.cerca(this.prima) ?? this.cerca('panoramica') : null
-      if (!s) { this.taglia('Lo zaino è troppo pieno per passare fra gli oggetti: ecco la sezione.'); return true }
+      if (!s) { this.taglia(tr('Lo zaino è troppo pieno per passare fra gli oggetti: ecco la sezione.', 'The backpack is too full to move between the items: here’s the cutaway.')); return true }
       this.fuori = c.position.clone(); this.fovFuori = c.fov; this.qui = this.prima; this.prima = 'panoramica'; this.bottoni(); this.racconta(); this.parti(s, () => { this.fase = 'dentro' }, this.fuori) }
     const k0 = this.dentro, v = this.volo
     if (v) {
@@ -123,9 +124,9 @@ export class Visita {
   }
   private scrivi(t: string, azioni: [string, () => void, boolean?][] = []) { const s = document.createElement('p'); s.textContent = t; const d = document.createElement('div'); for (const [n, f, premuto] of azioni) { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; if (premuto !== undefined) b.setAttribute('aria-pressed', String(premuto)); b.onclick = f; d.append(b) } $('visita-testo').replaceChildren(...(t ? [s] : []), ...(azioni.length ? [d] : [])) }
   private racconta() {
-    const { u } = this, p = u.pose().find(q => q.uid === this.qui), n = this.nota ? this.nota + ' ' : '', sez = this.fase === 'sezione', torna: [string, () => void][] = this.pas?.praticabile === false ? [] : [['Guarda da dentro', () => this.rientra()]]
-    if (!p) return this.scrivi(sez ? `${n}Scegli un oggetto per vedere che cosa lo copre e da che parte esce.` : this.fase === 'avvicina' && !this.qui ? '' : 'Trascina per guardarti attorno. Tocca un oggetto per andarci vicino.', sez ? torna : u.pose().length ? [['Vedi in sezione', () => this.taglia('')]] : [])
-    const o = u.motore.ostacoli(p.uid, u.pose()).map(q => u.col(q)), t = o.length ? `Per prendere ${u.col(p)} devi prima togliere ${o.join(o.length > 2 ? ', ' : ' e ')}.` : `Per prendere ${u.col(p)} non devi togliere altro.`
-    this.scrivi(n + t, [...(sez ? [] : [[this.mostra ? 'Nascondi il percorso' : 'Mostra il percorso', () => this.va(p.uid)] as [string, () => void]]), ['Come lo recupero?', () => this.esci(() => u.recupera(p.uid))], ...(sez ? torna : [['Vedi in sezione', () => this.taglia('', p.uid)] as [string, () => void]])])
+    const { u } = this, p = u.pose().find(q => q.uid === this.qui), n = this.nota ? this.nota + ' ' : '', sez = this.fase === 'sezione', torna: [string, () => void][] = this.pas?.praticabile === false ? [] : [[tr('Guarda da dentro', 'Look from inside'), () => this.rientra()]]
+    if (!p) return this.scrivi(sez ? n + tr('Scegli un oggetto per vedere che cosa lo copre e da che parte esce.', 'Pick an item to see what covers it and which way it comes out.') : this.fase === 'avvicina' && !this.qui ? '' : tr('Trascina per guardarti attorno. Tocca un oggetto per andarci vicino.', 'Drag to look around. Tap an item to get closer.'), sez ? torna : u.pose().length ? [[tr('Vedi in sezione', 'See the cutaway'), () => this.taglia('')]] : [])
+    const o = u.motore.ostacoli(p.uid, u.pose()).map(q => u.col(q)), t = o.length ? tr(`Per prendere ${u.col(p)} devi prima togliere ${o.join(o.length > 2 ? ', ' : ' e ')}.`, `To get ${u.col(p)} you first need to take out ${o.join(o.length > 2 ? ', ' : ' and ')}.`) : tr(`Per prendere ${u.col(p)} non devi togliere altro.`, `You can get ${u.col(p)} without taking anything else out.`)
+    this.scrivi(n + t, [...(sez ? [] : [[this.mostra ? tr('Nascondi il percorso', 'Hide the path') : tr('Mostra il percorso', 'Show the path'), () => this.va(p.uid)] as [string, () => void]]), [tr('Come lo recupero?', 'How do I get it?'), () => this.esci(() => u.recupera(p.uid))], ...(sez ? torna : [[tr('Vedi in sezione', 'See the cutaway'), () => this.taglia('', p.uid)] as [string, () => void]])])
   }
 }

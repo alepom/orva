@@ -1,7 +1,9 @@
 import * as T from 'three'
 import type { Carico } from './carico'
+import { numero, tr, voce } from './lingua'
 import type { Motore, Posa, Terna } from './motore'
 const NOMI: Record<string, string> = { ROTATION: 'verso non consentito', ZONE: 'vano non adatto', MARGIN: 'esce dal vano', SHOULDER: 'tocca la spalla', RESERVED: 'entra nello spazio della tasca alta', OVERLAP: 'si sovrappone a un altro oggetto', STRAP: 'le cinghie non si chiudono', SUPPORT: 'non è appoggiato' }
+const NOMI_EN: Record<string, string> = { ROTATION: 'orientation not allowed', ZONE: 'wrong compartment', MARGIN: 'sticks out of the compartment', SHOULDER: 'touches the shoulder', RESERVED: 'enters the top pocket’s space', OVERLAP: 'overlaps another item', STRAP: 'the straps don’t close', SUPPORT: 'nothing holds it up' }
 export interface Riga { testo: string; male: boolean }
 /** Vista di controllo: contorni dei vani e degli ingombri, con gli sconfinamenti misurati sui modelli veri. */
 export class Diagnosi {
@@ -20,8 +22,8 @@ export class Diagnosi {
     for (const p of pose) {
       const b = this.m.scatola(p), male = guasto?.uid === p.uid; this.scatola(p.zone, b.min, b.max, male ? 0xff2a1a : 0xffb05c); const o = this.m.oggetto(p.item), g = this.c.cose.get(p.uid)?.g; let fuori = 0
       if (g) { const k = new T.Box3(), t = new T.Box3(), inv = new T.Matrix4().copy(g.matrixWorld).invert(), r = new T.Matrix4(); g.updateMatrixWorld(true); g.traverse(x => { const m = x as T.Mesh; if (!m.isMesh) return; m.geometry.boundingBox ?? m.geometry.computeBoundingBox(); t.copy(m.geometry.boundingBox!).applyMatrix4(r.multiplyMatrices(inv, m.matrixWorld)); k.union(t) }); fuori = Math.max(...o.size.map((s, i) => Math.max(k.max.getComponent(i) * 1000 - s / 2, -s / 2 - k.min.getComponent(i) * 1000))) }
-      righe.push({ testo: `${o.label}: ${this.m.vano(p.zone).label.toLowerCase()}, ${male ? NOMI[guasto!.motivo] : fuori > .3 ? `il modello esce di ${fuori.toFixed(1).replace('.', ',')} mm dalle sue misure` : 'nei limiti'}`, male: male || fuori > .3 })
+      righe.push({ testo: `${voce(o.label)}: ${voce(this.m.vano(p.zone).label).toLowerCase()}, ${male ? tr(NOMI, NOMI_EN)[guasto!.motivo] : fuori > .3 ? tr(`il modello esce di ${numero(fuori, 1, 1)} mm dalle sue misure`, `the model exceeds its size by ${numero(fuori, 1, 1)} mm`) : tr('nei limiti', 'within limits')}`, male: male || fuori > .3 })
     }
-    if (guasto && !guasto.uid) righe.push({ testo: `${this.m.zaino.compressionStrapsY.length > 1 ? 'Cinghie' : 'Cinghia'}: ${NOMI[guasto.motivo]}`, male: true }); return righe
+    if (guasto && !guasto.uid) righe.push({ testo: `${this.m.zaino.compressionStrapsY.length > 1 ? tr('Cinghie', 'Straps') : tr('Cinghia', 'Strap')}: ${tr(NOMI, NOMI_EN)[guasto.motivo]}`, male: true }); return righe
   }
 }

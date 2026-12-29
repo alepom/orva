@@ -9,49 +9,60 @@
 </head>
 <body>
 <main id="palco">
-  <canvas id="scena" tabindex="0" aria-label="Zaino ORVA 28 in tre dimensioni. Trascina per girarlo, oppure usa le frecce; più e meno per avvicinarti. A zaino aperto puoi trascinare gli oggetti; dalla tastiera usa i pulsanti dell’elenco."></canvas>
+  <canvas id="scena" tabindex="0" aria-label="Zaino ORVA 28 in tre dimensioni. Trascina per girarlo, oppure usa le frecce; più e meno per avvicinarti. A zaino aperto puoi trascinare gli oggetti; dalla tastiera usa i pulsanti dell’elenco." data-en-aria-label="ORVA 28 backpack in three dimensions. Drag to turn it, or use the arrow keys; plus and minus to zoom. When the backpack is open you can drag the items; from the keyboard, use the buttons in the list."></canvas>
   <canvas id="velo" aria-hidden="true" hidden></canvas>
   <div id="punti" hidden></div>
   <p id="stato" aria-live="off"></p>
   <p id="guida" hidden></p>
-  <nav aria-label="Viste" inert>
-    <button type="button" data-vista="prodotto">Davanti</button>
-    <button type="button" data-vista="dorso">Dorso</button>
-    <button type="button" data-vista="zip">Zip</button>
-    <button type="button" data-vista="aperto">Dentro</button>
-    <button type="button" data-vista="porta" id="sportello" aria-pressed="false" hidden>Sportello</button>
-    <button type="button" data-veste="raggi" aria-pressed="false">Raggi X</button>
-    <button type="button" data-veste="esploso" aria-pressed="false">Esploso</button>
+  <nav aria-label="Viste" data-en-aria-label="Views" inert>
+    <button type="button" data-vista="prodotto" data-en="Front">Davanti</button>
+    <button type="button" data-vista="dorso" data-en="Back">Dorso</button>
+    <button type="button" data-vista="zip" data-en="Zipper">Zip</button>
+    <button type="button" data-vista="aperto" data-en="Inside">Dentro</button>
+    <button type="button" data-vista="porta" id="sportello" aria-pressed="false" hidden data-en="Hatch">Sportello</button>
+    <button type="button" data-veste="raggi" aria-pressed="false" data-en="X-ray">Raggi X</button>
+    <button type="button" data-veste="esploso" aria-pressed="false" data-en="Exploded">Esploso</button>
   </nav>
-  <button type="button" id="entra">Entra nello zaino</button>
-  <section id="visita" aria-label="Visita dentro lo zaino" hidden><button type="button" id="visita-esci">Esci</button><div id="visita-basso"><div id="visita-testo" role="status"></div><div id="visita-mete" role="group" aria-label="Dove guardare"></div></div></section>
-  <div id="carica" role="status"><span id="carica-testo">Carico lo zaino</span><i><b id="barra"></b></i><noscript>Per vedere lo zaino in 3D serve JavaScript.</noscript></div>
+  <button type="button" id="entra" data-en="Step inside">Entra nello zaino</button>
+  <section id="visita" aria-label="Visita dentro lo zaino" data-en-aria-label="Tour inside the backpack" hidden><button type="button" id="visita-esci" data-en="Exit">Esci</button><div id="visita-basso"><div id="visita-testo" role="status"></div><div id="visita-mete" role="group" aria-label="Dove guardare" data-en-aria-label="Where to look"></div></div></section>
+  <div id="carica" role="status"><span id="carica-testo" data-en="Loading the backpack">Carico lo zaino</span><i><b id="barra"></b></i><noscript data-en="JavaScript is needed to show the backpack in 3D.">Per vedere lo zaino in 3D serve JavaScript.</noscript></div>
 </main>
-<aside aria-label="Configura lo zaino" inert>
-  <header><img src="/segni/orva-scuro.svg" alt="ORVA" height="22"><button type="button" id="carrello">Carrello</button></header>
+<aside aria-label="Configura lo zaino" data-en-aria-label="Set up the backpack" inert>
+  <header><img src="/segni/orva-scuro.svg" alt="ORVA" height="22"><button type="button" id="lingua" lang="en">English</button><button type="button" id="carrello" data-en="Cart">Carrello</button></header>
   <section class="scelte">
-    <div id="prodotto"><h1><span id="modello-nome">ORVA 28</span> <span id="prezzo"></span></h1><div><button type="button" id="scheda">Scheda</button><button type="button" id="confronta">Confronta</button><button type="button" id="condividi">Condividi</button></div></div>
-    <fieldset id="modelli"><legend>Zaino, con gli oggetti che ci stanno</legend><button type="button" data-modello="20"><b>20 litri</b><small>880 g</small></button><button type="button" data-modello="28"><b>28 litri</b><small>1150 g</small></button><button type="button" data-modello="35"><b>35 litri</b><small>1480 g</small></button></fieldset>
-    <fieldset id="colori"><legend>Colore: <b id="colore-nome">Salvia</b></legend></fieldset>
-    <fieldset id="luci"><legend>Luce</legend><button type="button" data-luce="mattino" aria-pressed="true">Mattino</button><button type="button" data-luce="tramonto" aria-pressed="false">Tramonto</button><button type="button" data-luce="limbo" aria-pressed="false">Studio</button></fieldset>
+    <div id="prodotto"><h1><span id="modello-nome">ORVA 28</span> <span id="prezzo"></span></h1><div><button type="button" id="scheda" data-en="Details">Scheda</button><button type="button" id="confronta" data-en="Compare">Confronta</button><button type="button" id="condividi" data-en="Share">Condividi</button></div></div>
+    <fieldset id="modelli"><legend data-en="Backpack, with the items that fit">Zaino, con gli oggetti che ci stanno</legend><button type="button" data-modello="20"><b data-en="20 liters">20 litri</b><small>880 g</small></button><button type="button" data-modello="28"><b data-en="28 liters">28 litri</b><small>1150 g</small></button><button type="button" data-modello="35"><b data-en="35 liters">35 litri</b><small>1480 g</small></button></fieldset>
+    <fieldset id="colori"><legend><span data-en="Color:">Colore:</span> <b id="colore-nome" data-en="Sage">Salvia</b></legend></fieldset>
+    <fieldset id="luci"><legend data-en="Light">Luce</legend><button type="button" data-luce="mattino" aria-pressed="true" data-en="Morning">Mattino</button><button type="button" data-luce="tramonto" aria-pressed="false" data-en="Sunset">Tramonto</button><button type="button" data-luce="limbo" aria-pressed="false">Studio</button></fieldset>
   </section>
   <section>
-    <h2>Cosa ci metti dentro?</h2>
-    <p id="invito">Scegli un esempio già pronto oppure aggiungi gli oggetti uno alla volta: a trovare il posto ci pensa lo zaino.</p>
-    <fieldset id="pronti"><legend>Esempi</legend><button type="button" data-caso="foto-A">Fotografo</button><button type="button" data-caso="fine-settimana">Fine settimana</button><button type="button" data-caso="viaggio">Viaggio</button><button type="button" data-caso="">Svuota</button></fieldset>
-    <div class="passi"><button type="button" id="annulla" disabled>Annulla</button><button type="button" id="ripristina" disabled>Ripristina</button></div>
-    <h3>Oggetti</h3>
+    <h2 data-en="What are you packing?">Cosa ci metti dentro?</h2>
+    <p id="invito" data-en="Pick a ready-made example or add items one at a time: the backpack finds a place for each of them.">Scegli un esempio già pronto oppure aggiungi gli oggetti uno alla volta: a trovare il posto ci pensa lo zaino.</p>
+    <fieldset id="pronti"><legend data-en="Examples">Esempi</legend><button type="button" data-caso="foto-A" data-en="Photographer">Fotografo</button><button type="button" data-caso="fine-settimana" data-en="Weekend">Fine settimana</button><button type="button" data-caso="viaggio" data-en="Travel">Viaggio</button><button type="button" data-caso="" data-en="Empty">Svuota</button></fieldset>
+    <div class="passi"><button type="button" id="annulla" disabled data-en="Undo">Annulla</button><button type="button" id="ripristina" disabled data-en="Redo">Ripristina</button></div>
+    <h3 data-en="Items">Oggetti</h3>
     <ul id="oggetti"></ul>
-    <details id="misura"><summary>Aggiungi un oggetto tuo</summary>
-      <form><label class="largo">Nome<input name="nome" maxlength="24" required autocomplete="off" placeholder="Per esempio: drone"></label><label>Larghezza, cm<input name="x" type="number" min="1" max="60" step="0.5" required></label><label>Altezza, cm<input name="y" type="number" min="1" max="60" step="0.5" required></label><label>Profondità, cm<input name="z" type="number" min="1" max="60" step="0.5" required></label><label>Peso, g<input name="peso" type="number" min="1" max="20000" step="1" placeholder="Se lo sai"></label><button>Prova se ci sta</button></form>
+    <details id="misura"><summary data-en="Add your own item">Aggiungi un oggetto tuo</summary>
+      <form><label class="largo"><span data-en="Name">Nome</span><input name="nome" maxlength="24" required autocomplete="off" placeholder="Per esempio: drone" data-en-placeholder="For example: drone"></label><label><span data-en="Width, cm">Larghezza, cm</span><input name="x" type="number" min="1" max="60" step="0.5" required></label><label><span data-en="Height, cm">Altezza, cm</span><input name="y" type="number" min="1" max="60" step="0.5" required></label><label><span data-en="Depth, cm">Profondità, cm</span><input name="z" type="number" min="1" max="60" step="0.5" required></label><label><span data-en="Weight, g">Peso, g</span><input name="peso" type="number" min="1" max="20000" step="1" placeholder="Se lo sai" data-en-placeholder="If you know it"></label><button data-en="See if it fits">Prova se ci sta</button></form>
     </details>
-    <label class="spunta"><input type="checkbox" id="diagnosi"> Mostra vani e ingombri</label>
+    <label class="spunta"><input type="checkbox" id="diagnosi"> <span data-en="Show compartments and item boxes">Mostra vani e ingombri</span></label>
     <ul id="righe" hidden></ul>
-    <p class="nota">ORVA è un progetto dimostrativo: prodotto, pesi e prezzi sono di fantasia. <a href="https://github.com/alepom/orva" target="_blank" rel="noopener">Come è fatto</a></p>
+    <p class="nota"><span data-en="ORVA is a demo project: product, weights and prices are made up.">ORVA è un progetto dimostrativo: prodotto, pesi e prezzi sono di fantasia.</span> <a href="https://github.com/alepom/orva" target="_blank" rel="noopener" data-en="How it’s made">Come è fatto</a></p>
   </section>
-  <footer><p id="avviso" role="status" hidden></p><p id="somma"></p><button id="apri" type="button">Apri lo zaino</button></footer>
+  <footer><p id="avviso" role="status" hidden></p><p id="somma"></p><button id="apri" type="button" data-en="Open the backpack">Apri lo zaino</button></footer>
 </aside>
-<dialog id="foglio" aria-labelledby="foglio-titolo"><div id="foglio-testa"><h2 id="foglio-titolo"></h2><button type="button" id="foglio-chiudi">Chiudi</button></div><div id="foglio-corpo"></div></dialog>
+<dialog id="foglio" aria-labelledby="foglio-titolo"><div id="foglio-testa"><h2 id="foglio-titolo"></h2><button type="button" id="foglio-chiudi" data-en="Close">Chiudi</button></div><div id="foglio-corpo"></div></dialog>
+<script>
+// Testi fissi nelle due lingue: qui e non nel modulo, così la pagina compare subito in quella giusta. ?lang=en vince sull'ultima scelta.
+window.traduci = l => {
+  document.documentElement.lang = l
+  for (const e of document.querySelectorAll('[data-en]')) { e.dataset.it ??= e.textContent; e.textContent = l === 'en' ? e.dataset.en : e.dataset.it }
+  for (const a of ['aria-label', 'placeholder']) for (const e of document.querySelectorAll(`[data-en-${a}]`)) { if (!e.hasAttribute(`data-it-${a}`)) e.setAttribute(`data-it-${a}`, e.getAttribute(a)); e.setAttribute(a, e.getAttribute(`data-${l}-${a}`)) }
+  document.title = l === 'en' ? 'ORVA · what fits inside' : 'ORVA · cosa ci sta dentro'
+  const b = document.getElementById('lingua'); b.lang = l === 'en' ? 'it' : 'en'; b.textContent = l === 'en' ? 'Italiano' : 'English'
+}
+{ let l = new URLSearchParams(location.search).get('lang'); if (l !== 'it' && l !== 'en') try { l = localStorage.getItem('orva-lingua') } catch { /* memoria vietata */ } window.traduci(l === 'en' ? 'en' : 'it') }
+</script>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

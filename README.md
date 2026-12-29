@@ -1,12 +1,14 @@
 # ORVA
 
-**[Prova lo zaino](https://alepom.github.io/orva/)** (serve un browser recente con WebGL2)
+**[Prova lo zaino](https://alepom.github.io/orva/)** · **[Try it in English](https://alepom.github.io/orva/en/)** (serve un browser recente con WebGL2)
 
 ![I tre zaini, chiusi e aperti, con gli stessi oggetti dentro](docs/tre-modelli.jpg)
 
 **Video, 77 secondi con musica:**
 
 [![Guarda il video](docs/video.jpg)](https://alepom.github.io/orva/orva.mp4)
+
+[Watch the video in English](https://alepom.github.io/orva/orva-en.mp4)
 
 Uno zaino in 3D da provare prima di sceglierlo. Metti dentro quello che porti di solito: l'app trova un posto a ogni oggetto, ti dice che cosa resta fuori e ti mostra come recuperarlo.
 
@@ -20,6 +22,7 @@ I modelli sono costruiti in Blender con script Python e si esplorano in tempo re
 - **Sapere come recuperare un oggetto:** «Come lo recupero?» mostra che cosa va spostato, in che ordine, con un'animazione.
 - **Confrontare tre modelli:** 20, 28 e 35 litri, con gli stessi oggetti. Ognuno ha forma, vani e aperture proprie.
 - **Condividere:** il link riapre la stessa configurazione. Non contiene i nomi che dai ai tuoi oggetti.
+- **Usarlo in italiano o in inglese:** il pulsante in alto cambia lingua senza ricaricare la scena.
 
 | Vista esplosa | Sportello basso del 35 litri |
 |---|---|
@@ -48,6 +51,7 @@ npm run dev
 | `src/resa.ts`, `materiali.ts`, `luce.ts` | Luci, ombre e materiali. A scena ferma l'immagine si affina accumulando fotogrammi |
 | `src/visita.ts`, `racconto.ts`, `trascina.ts` | Visita interna, recupero animato, trascinamento |
 | `src/confronto.ts`, `link.ts`, `cesta.ts` | Confronto fra modelli, link condivisibile, carrello |
+| `src/lingua.ts` | Italiano e inglese. I testi fissi sono in `index.html`, gli altri nel codice, uno accanto all'altro |
 | `verifica/` | Prove automatiche e script che generano i dati di esempio |
 
 ### Rigenerare i modelli
