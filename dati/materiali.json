@@ -1,0 +1,59 @@
+{
+  "sRGB": {
+    "salvia": "#4D5548",
+    "grafite": "#363B3C",
+    "sabbia": "#BEAE90",
+    "petrolio": "#214D54",
+    "fodera": "#B85220",
+    "rame": "#C07D53",
+    "zip": "#20231F",
+    "rete": "#282D29",
+    "avorio": "#F7F5EF",
+    "inchiostro": "#1C3028"
+  },
+  "materials": [
+    {
+      "id": "shell",
+      "swatch": "salvia",
+      "roughness": 0.79,
+      "metalness": 0,
+      "repeatMm": 0.65
+    },
+    {
+      "id": "lining",
+      "swatch": "fodera",
+      "roughness": 0.85,
+      "metalness": 0,
+      "repeatMm": 0.48
+    },
+    {
+      "id": "zip",
+      "swatch": "zip",
+      "roughness": 0.54,
+      "metalness": 0,
+      "repeatMm": 3.8
+    },
+    {
+      "id": "tips",
+      "swatch": "rame",
+      "roughness": 0.34,
+      "metalness": 0.92,
+      "repeatMm": null
+    },
+    {
+      "id": "mesh",
+      "swatch": "rete",
+      "roughness": 0.89,
+      "metalness": 0,
+      "repeatMm": 2.4
+    },
+    {
+      "id": "buckle",
+      "swatch": "zip",
+      "roughness": 0.45,
+      "metalness": 0,
+      "repeatMm": null
+    }
+  ],
+  "notes": "Valori di partenza. Colori sRGB, trame in millimetri, verifica sotto luce neutra. Cambiare soltanto il tessuto esterno e le parti in tinta."
+}

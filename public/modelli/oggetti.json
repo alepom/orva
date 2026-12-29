@@ -1,0 +1,560 @@
+{
+ "obj_body": {
+  "colore": [
+   0.012,
+   0.012,
+   0.013
+  ],
+  "rug": 0.52,
+  "met": 0.0,
+  "trama": "grana",
+  "scala": 1.0,
+  "forza": 1.6,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_leather": {
+  "colore": [
+   0.013,
+   0.0125,
+   0.012
+  ],
+  "rug": 0.6,
+  "met": 0.0,
+  "trama": "pelle",
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_rubber": {
+  "colore": [
+   0.0125,
+   0.0125,
+   0.0125
+  ],
+  "rug": 0.66,
+  "met": 0.0,
+  "trama": "grana",
+  "scala": 1.0,
+  "forza": 0.8,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_screen": {
+  "colore": [
+   0.0035,
+   0.0038,
+   0.0045
+  ],
+  "rug": 0.06,
+  "met": 0.0,
+  "trama": null,
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true,
+  "Coat_Weight": 1.0,
+  "Coat_Roughness": 0.03
+ },
+ "obj_black": {
+  "colore": [
+   0.004,
+   0.004,
+   0.004
+  ],
+  "rug": 0.55,
+  "met": 0.0,
+  "trama": null,
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_steel": {
+  "colore": [
+   0.62,
+   0.605,
+   0.58
+  ],
+  "rug": 0.27,
+  "met": 1.0,
+  "trama": "spazzolato",
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_chrome": {
+  "colore": [
+   0.66,
+   0.65,
+   0.63
+  ],
+  "rug": 0.16,
+  "met": 1.0,
+  "trama": null,
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_barrel": {
+  "colore": [
+   0.01,
+   0.01,
+   0.011
+  ],
+  "rug": 0.4,
+  "met": 0.35,
+  "trama": "grana",
+  "scala": 1.0,
+  "forza": 0.8,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_white": {
+  "colore": [
+   0.72,
+   0.72,
+   0.7
+  ],
+  "rug": 0.6,
+  "met": 0.0,
+  "trama": null,
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_red": {
+  "colore": [
+   0.45,
+   0.02,
+   0.012
+  ],
+  "rug": 0.5,
+  "met": 0.0,
+  "trama": null,
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_inner": {
+  "colore": [
+   0.004,
+   0.009,
+   0.009
+  ],
+  "rug": 0.04,
+  "met": 0.0,
+  "trama": null,
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true,
+  "Coat_Weight": 0.6,
+  "Coat_Roughness": 0.02,
+  "Thin_Film_Thickness": 520.0,
+  "Thin_Film_IOR": 1.42
+ },
+ "obj_panel": {
+  "colore": [
+   0.0065,
+   0.0072,
+   0.0085
+  ],
+  "rug": 0.1,
+  "met": 0.0,
+  "trama": null,
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true,
+  "Coat_Weight": 1.0,
+  "Coat_Roughness": 0.03
+ },
+ "obj_glass": {
+  "colore": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rug": 0.0,
+  "met": 0.0,
+  "trama": null,
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true,
+  "Transmission_Weight": 1.0,
+  "IOR": 1.5,
+  "Thin_Film_Thickness": 145.0,
+  "Thin_Film_IOR": 1.38
+ },
+ "obj_flock": {
+  "colore": [
+   0.0022,
+   0.0022,
+   0.0024
+  ],
+  "rug": 0.92,
+  "met": 0.0,
+  "trama": null,
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_enamel": {
+  "colore": [
+   0.098,
+   0.128,
+   0.092
+  ],
+  "rug": 0.46,
+  "met": 0.0,
+  "trama": "grana",
+  "scala": 1.0,
+  "forza": 1.8,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true,
+  "Coat_Weight": 0.12,
+  "Coat_Roughness": 0.4
+ },
+ "obj_linen": {
+  "colore": [
+   0.43,
+   0.37,
+   0.275
+  ],
+  "rug": 0.86,
+  "met": 0.0,
+  "trama": "fodera",
+  "scala": 1.0,
+  "forza": 0.8,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_pages": {
+  "colore": [
+   0.7,
+   0.645,
+   0.53
+  ],
+  "rug": 0.9,
+  "met": 0.0,
+  "trama": "pagine",
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_hide": {
+  "colore": [
+   0.072,
+   0.028,
+   0.012
+  ],
+  "rug": 0.48,
+  "met": 0.0,
+  "trama": "pelle",
+  "scala": 1.25,
+  "forza": 0.65,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true,
+  "Coat_Weight": 0.15,
+  "Coat_Roughness": 0.35
+ },
+ "obj_ink": {
+  "colore": [
+   0.028,
+   0.046,
+   0.036
+  ],
+  "rug": 0.62,
+  "met": 0.0,
+  "trama": null,
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_frame": {
+  "colore": [
+   0.4,
+   0.405,
+   0.415
+  ],
+  "rug": 0.3,
+  "met": 0.95,
+  "trama": "grana",
+  "scala": 1.0,
+  "forza": 0.4,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_back": {
+  "colore": [
+   0.022,
+   0.04,
+   0.068
+  ],
+  "rug": 0.34,
+  "met": 0.0,
+  "trama": "grana",
+  "scala": 1.0,
+  "forza": 0.35,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true,
+  "Coat_Weight": 0.25,
+  "Coat_Roughness": 0.25
+ },
+ "obj_thread": {
+  "colore": [
+   0.55,
+   0.38,
+   0.2
+  ],
+  "rug": 0.7,
+  "met": 0.0,
+  "trama": null,
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_alu": {
+  "colore": [
+   0.135,
+   0.14,
+   0.152
+  ],
+  "rug": 0.38,
+  "met": 0.92,
+  "trama": "grana",
+  "scala": 1.0,
+  "forza": 0.5,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_silver": {
+  "colore": [
+   0.46,
+   0.455,
+   0.44
+  ],
+  "rug": 0.36,
+  "met": 0.92,
+  "trama": "grana",
+  "scala": 1.0,
+  "forza": 0.5,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_shellcase": {
+  "colore": [
+   0.022,
+   0.024,
+   0.026
+  ],
+  "rug": 0.8,
+  "met": 0.0,
+  "trama": "nylon",
+  "scala": 1.0,
+  "forza": 0.9,
+  "sheen": 0.03,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_tape": {
+  "colore": [
+   0.012,
+   0.013,
+   0.012
+  ],
+  "rug": 0.82,
+  "met": 0.0,
+  "trama": "cinghia",
+  "scala": 2.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_copper": {
+  "colore": [
+   0.55,
+   0.24,
+   0.11
+  ],
+  "rug": 0.32,
+  "met": 0.95,
+  "trama": "spazzolato",
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_graphite": {
+  "colore": [
+   0.02,
+   0.021,
+   0.023
+  ],
+  "rug": 0.5,
+  "met": 0.0,
+  "trama": "grana",
+  "scala": 1.0,
+  "forza": 0.7,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_polymer": {
+  "colore": [
+   0.62,
+   0.585,
+   0.51
+  ],
+  "rug": 0.42,
+  "met": 0.0,
+  "trama": "grana",
+  "scala": 1.0,
+  "forza": 0.35,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_cable": {
+  "colore": [
+   0.55,
+   0.52,
+   0.455
+  ],
+  "rug": 0.5,
+  "met": 0.0,
+  "trama": null,
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_canopy": {
+  "colore": [
+   0.01,
+   0.04,
+   0.047
+  ],
+  "rug": 0.62,
+  "met": 0.0,
+  "trama": "nylon",
+  "scala": 1.7,
+  "forza": 0.55,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_cord": {
+  "colore": [
+   0.68,
+   0.65,
+   0.58
+  ],
+  "rug": 0.85,
+  "met": 0.0,
+  "trama": "cinghia",
+  "scala": 2.2,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_canvas": {
+  "colore": [
+   0.3,
+   0.235,
+   0.145
+  ],
+  "rug": 0.88,
+  "met": 0.0,
+  "trama": "fodera",
+  "scala": 0.72,
+  "forza": 1.1,
+  "sheen": 0.05,
+  "pieghe": 1.6,
+  "tinge": true
+ },
+ "obj_fleece": {
+  "colore": [
+   0.205,
+   0.202,
+   0.198
+  ],
+  "rug": 0.94,
+  "met": 0.0,
+  "trama": "maglia",
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.22,
+  "pieghe": 1.2,
+  "tinge": true
+ },
+ "obj_fleece_in": {
+  "colore": [
+   0.105,
+   0.103,
+   0.1
+  ],
+  "rug": 0.96,
+  "met": 0.0,
+  "trama": "maglia",
+  "scala": 1.3,
+  "forza": 1.0,
+  "sheen": 0.25,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "obj_rib": {
+  "colore": [
+   0.18,
+   0.177,
+   0.173
+  ],
+  "rug": 0.94,
+  "met": 0.0,
+  "trama": "maglia",
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.2,
+  "pieghe": 0.0,
+  "tinge": true
+ }
+}

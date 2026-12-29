@@ -1,0 +1,168 @@
+{
+  "id": "orva20",
+  "version": "1.0",
+  "units": "mm",
+  "axes": [
+    "+X destra guardando il frontale",
+    "+Y alto",
+    "+Z verso il frontale"
+  ],
+  "origin": "Centro del bordo inferiore posteriore del corpo chiuso",
+  "nominalLitres": 20,
+  "body": {
+    "min": [
+      -145.0,
+      0,
+      0
+    ],
+    "max": [
+      145.0,
+      450,
+      170
+    ],
+    "excludes": [
+      "handle",
+      "straps",
+      "expanded_sides"
+    ]
+  },
+  "estimatedEmptyMassG": 880,
+  "clearance": 2,
+  "hinge": {
+    "point": [
+      0,
+      -4,
+      108
+    ],
+    "axis": [
+      1,
+      0,
+      0
+    ],
+    "openDegrees": 180
+  },
+  "frontZip": {
+    "start": [
+      -131,
+      236,
+      170
+    ],
+    "end": [
+      131,
+      296,
+      170
+    ]
+  },
+  "emblem": {
+    "center": [
+      0,
+      366,
+      170
+    ],
+    "width": 18
+  },
+  "compressionStrapsY": [
+    210
+  ],
+  "shape": {
+    "domeStartY": 290,
+    "domeExponent": 3.3,
+    "baseSeamY": 44,
+    "overOpenDegrees": 8,
+    "feet": 5,
+    "padding": 0.55
+  },
+  "zones": [
+    {
+      "id": "main",
+      "label": "Vano principale",
+      "min": [
+        -131,
+        18,
+        43
+      ],
+      "max": [
+        131,
+        418,
+        150
+      ],
+      "exit": "+Z",
+      "open": "main_zip+lid_180+straps_off",
+      "frame": "body",
+      "upperLimitAbsXPlusY": 478
+    },
+    {
+      "id": "notebook",
+      "label": "Custodia computer",
+      "min": [
+        -129,
+        18,
+        17
+      ],
+      "max": [
+        129,
+        381,
+        40
+      ],
+      "exit": "+Y",
+      "open": "main_zip+lid_180+straps_off",
+      "frame": "body"
+    },
+    {
+      "id": "organizer",
+      "label": "Rete nel pannello",
+      "min": [
+        -115,
+        30,
+        153
+      ],
+      "max": [
+        115,
+        230,
+        165
+      ],
+      "exit": "+Y",
+      "open": "main_zip+lid_180+mesh_zip",
+      "frame": "lid"
+    },
+    {
+      "id": "back",
+      "label": "Tasca lombare",
+      "min": [
+        -95,
+        66,
+        2
+      ],
+      "max": [
+        95,
+        178,
+        14
+      ],
+      "exit": "+Y",
+      "open": "rear_zip",
+      "frame": "body"
+    },
+    {
+      "id": "side_r",
+      "label": "Tasca destra estesa",
+      "min": [
+        145,
+        22,
+        13
+      ],
+      "max": [
+        231,
+        300,
+        99
+      ],
+      "exit": "+Y",
+      "open": "elastic",
+      "frame": "body",
+      "external": true
+    }
+  ],
+  "notes": [
+    "Modello dimostrativo «Città»: il pannello frontale si ribalta verso il basso, con il perno sul fondo.",
+    "Una sola custodia, nessuna tasca alta, una sola tasca laterale. Pesi e prezzo di fantasia."
+  ]
+}

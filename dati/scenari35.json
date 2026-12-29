@@ -1,0 +1,362 @@
+{
+ "generatedBy": "verifica/genera-carichi.mjs",
+ "cases": [
+  {
+   "id": "foto-A",
+   "placed": [
+    {
+     "item": "bottle",
+     "zone": "side_r",
+     "min": [
+      173,
+      25,
+      16
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "laptop16",
+     "zone": "notebook",
+     "min": [
+      -125,
+      29,
+      20
+     ],
+     "orientation": "yxz"
+    },
+    {
+     "item": "glasses",
+     "zone": "top",
+     "min": [
+      -85,
+      433,
+      137
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "tablet",
+     "zone": "tablet",
+     "min": [
+      -90,
+      31,
+      46
+     ],
+     "orientation": "yxz"
+    },
+    {
+     "item": "phone",
+     "zone": "organizer",
+     "min": [
+      -80,
+      181,
+      195
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "camera",
+     "zone": "base",
+     "min": [
+      -70,
+      21,
+      61
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "book",
+     "zone": "main",
+     "min": [
+      -105,
+      171,
+      60
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "lens",
+     "zone": "base",
+     "min": [
+      -152,
+      21,
+      61
+     ],
+     "orientation": "xyz"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "viaggio",
+   "placed": [
+    {
+     "item": "bottle",
+     "zone": "side_r",
+     "min": [
+      173,
+      25,
+      16
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "laptop13",
+     "zone": "notebook",
+     "min": [
+      -105,
+      29,
+      20
+     ],
+     "orientation": "yxz"
+    },
+    {
+     "item": "umbrella",
+     "zone": "main",
+     "min": [
+      -154,
+      171,
+      60
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "glasses",
+     "zone": "top",
+     "min": [
+      -85,
+      433,
+      137
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "headset",
+     "zone": "main",
+     "min": [
+      -95,
+      171,
+      60
+     ],
+     "orientation": "yxz"
+    },
+    {
+     "item": "wash",
+     "zone": "base",
+     "min": [
+      -110,
+      21,
+      61
+     ],
+     "orientation": "xyz"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "fine-settimana",
+   "placed": [
+    {
+     "item": "laptop13",
+     "zone": "notebook",
+     "min": [
+      -105,
+      29,
+      20
+     ],
+     "orientation": "yxz"
+    },
+    {
+     "item": "umbrella",
+     "zone": "side_r",
+     "min": [
+      173,
+      25,
+      31
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "phone",
+     "zone": "organizer",
+     "min": [
+      -80,
+      181,
+      195
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "sweat",
+     "zone": "main",
+     "min": [
+      -150,
+      171,
+      60
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "charger",
+     "zone": "base",
+     "min": [
+      -45,
+      21,
+      61
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "power",
+     "zone": "base",
+     "min": [
+      -117,
+      21,
+      61
+     ],
+     "orientation": "yxz"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "id": "tutto",
+   "placed": [
+    {
+     "item": "bottle",
+     "zone": "side_r",
+     "min": [
+      173,
+      25,
+      16
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "laptop16",
+     "zone": "notebook",
+     "min": [
+      -125,
+      29,
+      20
+     ],
+     "orientation": "yxz"
+    },
+    {
+     "item": "laptop13",
+     "zone": "main",
+     "min": [
+      -150,
+      171,
+      60
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "umbrella",
+     "zone": "main",
+     "min": [
+      -154,
+      171,
+      77
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "glasses",
+     "zone": "top",
+     "min": [
+      -85,
+      433,
+      137
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "tablet",
+     "zone": "tablet",
+     "min": [
+      -90,
+      31,
+      46
+     ],
+     "orientation": "yxz"
+    },
+    {
+     "item": "phone",
+     "zone": "organizer",
+     "min": [
+      -80,
+      181,
+      195
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "wash",
+     "zone": "base",
+     "min": [
+      -110,
+      21,
+      61
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "camera",
+     "zone": "main",
+     "min": [
+      -70,
+      171,
+      77
+     ],
+     "orientation": "xzy"
+    },
+    {
+     "item": "book",
+     "zone": "main",
+     "min": [
+      -75,
+      293,
+      77
+     ],
+     "orientation": "yxz"
+    },
+    {
+     "item": "lens",
+     "zone": "main",
+     "min": [
+      72,
+      171,
+      77
+     ],
+     "orientation": "xyz"
+    },
+    {
+     "item": "charger",
+     "zone": "base",
+     "min": [
+      -142,
+      21,
+      61
+     ],
+     "orientation": "zyx"
+    },
+    {
+     "item": "power",
+     "zone": "base",
+     "min": [
+      -70,
+      21,
+      153
+     ],
+     "orientation": "xyz"
+    }
+   ],
+   "rejected": [
+    "sweat",
+    "headset"
+   ]
+  }
+ ]
+}

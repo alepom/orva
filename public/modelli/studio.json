@@ -1,0 +1,77 @@
+{
+ "oak": {
+  "colore": [
+   0.5,
+   0.33,
+   0.18
+  ],
+  "rug": 0.5,
+  "met": 0.0,
+  "trama": "rovere",
+  "scala": 1.45,
+  "forza": 0.6,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": false
+ },
+ "mineral": {
+  "colore": [
+   0.6,
+   0.5,
+   0.375
+  ],
+  "rug": 0.92,
+  "met": 0.0,
+  "trama": "intonaco",
+  "scala": 1.0,
+  "forza": 1.0,
+  "sheen": 0.0,
+  "pieghe": 0.0,
+  "tinge": true
+ },
+ "leaf_0": {
+  "colore": [
+   0.085,
+   0.115,
+   0.045
+  ],
+  "rug": 0.42,
+  "met": 0.0
+ },
+ "leaf_1": {
+  "colore": [
+   0.125,
+   0.15,
+   0.07
+  ],
+  "rug": 0.48,
+  "met": 0.0
+ },
+ "leaf_2": {
+  "colore": [
+   0.06,
+   0.085,
+   0.036
+  ],
+  "rug": 0.4,
+  "met": 0.0
+ },
+ "leaf_3": {
+  "colore": [
+   0.13,
+   0.085,
+   0.05
+  ],
+  "rug": 0.8,
+  "met": 0.0
+ },
+ "carta": {
+  "colore": [
+   0.66,
+   0.655,
+   0.64
+  ],
+  "rug": 0.95,
+  "met": 0.0
+ }
+}

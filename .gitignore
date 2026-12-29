@@ -1,0 +1,6 @@
+node_modules
+dist
+# si rigenera con generatore/trame.py
+texture
+rendering
+__pycache__

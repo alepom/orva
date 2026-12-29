@@ -1,0 +1,502 @@
+{
+  "version": "1.0",
+  "description": "Coordinate minime XYZ con zaino chiuso. In estrazione il coperchio è già aperto e le cinghie sganciate. Le coordinate sono dimostrative.",
+  "cases": [
+    {
+      "id": "foto-A",
+      "label": "Telefono sopra la fotocamera",
+      "placed": [
+        {
+          "item": "laptop16",
+          "zone": "notebook",
+          "min": [
+            -125,
+            30,
+            20
+          ],
+          "orientation": "yxz"
+        },
+        {
+          "item": "tablet",
+          "zone": "tablet",
+          "min": [
+            -90,
+            32,
+            45
+          ],
+          "orientation": "yxz"
+        },
+        {
+          "item": "camera",
+          "zone": "main",
+          "min": [
+            -140,
+            20,
+            60
+          ],
+          "orientation": "xzy"
+        },
+        {
+          "item": "lens",
+          "zone": "main",
+          "min": [
+            16,
+            20,
+            60
+          ],
+          "orientation": "xyz"
+        },
+        {
+          "item": "book",
+          "zone": "main",
+          "min": [
+            -75,
+            142,
+            60
+          ],
+          "orientation": "yxz"
+        },
+        {
+          "item": "glasses",
+          "zone": "top",
+          "min": [
+            -85,
+            363,
+            123
+          ],
+          "orientation": "xyz"
+        },
+        {
+          "item": "bottle",
+          "zone": "side_r",
+          "min": [
+            163,
+            25,
+            16
+          ],
+          "orientation": "xyz"
+        },
+        {
+          "item": "phone",
+          "zone": "main",
+          "min": [
+            -139,
+            22,
+            162
+          ],
+          "orientation": "yxz"
+        }
+      ],
+      "expected": {
+        "valid": true,
+        "cameraBlockers": [
+          "phone"
+        ],
+        "massWithBagG": 5810
+      }
+    },
+    {
+      "id": "foto-B",
+      "label": "Telefono nella rete",
+      "placed": [
+        {
+          "item": "laptop16",
+          "zone": "notebook",
+          "min": [
+            -125,
+            30,
+            20
+          ],
+          "orientation": "yxz"
+        },
+        {
+          "item": "tablet",
+          "zone": "tablet",
+          "min": [
+            -90,
+            32,
+            45
+          ],
+          "orientation": "yxz"
+        },
+        {
+          "item": "camera",
+          "zone": "main",
+          "min": [
+            -140,
+            20,
+            60
+          ],
+          "orientation": "xzy"
+        },
+        {
+          "item": "lens",
+          "zone": "main",
+          "min": [
+            16,
+            20,
+            60
+          ],
+          "orientation": "xyz"
+        },
+        {
+          "item": "book",
+          "zone": "main",
+          "min": [
+            -75,
+            142,
+            60
+          ],
+          "orientation": "yxz"
+        },
+        {
+          "item": "glasses",
+          "zone": "top",
+          "min": [
+            -85,
+            363,
+            123
+          ],
+          "orientation": "xyz"
+        },
+        {
+          "item": "bottle",
+          "zone": "side_r",
+          "min": [
+            163,
+            25,
+            16
+          ],
+          "orientation": "xyz"
+        },
+        {
+          "item": "phone",
+          "zone": "organizer",
+          "min": [
+            -80,
+            33,
+            181
+          ],
+          "orientation": "xyz"
+        }
+      ],
+      "expected": {
+        "valid": true,
+        "cameraBlockers": [],
+        "massWithBagG": 5810
+      }
+    },
+    {
+      "id": "urto",
+      "placed": [
+        {
+          "item": "camera",
+          "zone": "main",
+          "min": [
+            -140,
+            26,
+            60
+          ],
+          "orientation": "xzy"
+        },
+        {
+          "item": "phone",
+          "zone": "main",
+          "min": [
+            -139,
+            48,
+            156
+          ],
+          "orientation": "xyz"
+        }
+      ],
+      "expected": {
+        "valid": false,
+        "reason": "OVERLAP"
+      }
+    },
+    {
+      "id": "tasca",
+      "placed": [
+        {
+          "item": "glasses",
+          "zone": "main",
+          "min": [
+            -85,
+            352,
+            123
+          ],
+          "orientation": "xyz"
+        }
+      ],
+      "expected": {
+        "valid": false,
+        "reason": "RESERVED"
+      }
+    },
+    {
+      "id": "spalla",
+      "placed": [
+        {
+          "item": "charger",
+          "zone": "main",
+          "min": [
+            50,
+            350,
+            64
+          ],
+          "orientation": "xyz"
+        }
+      ],
+      "expected": {
+        "valid": false,
+        "reason": "SHOULDER"
+      }
+    },
+    {
+      "id": "orientamento",
+      "placed": [
+        {
+          "item": "bottle",
+          "zone": "main",
+          "min": [
+            -40,
+            40,
+            61
+          ],
+          "orientation": "xzy"
+        }
+      ],
+      "expected": {
+        "valid": false,
+        "reason": "ROTATION"
+      }
+    },
+    {
+      "id": "felpa",
+      "placed": [
+        {
+          "item": "sweat",
+          "zone": "main",
+          "min": [
+            -150,
+            25,
+            61
+          ],
+          "orientation": "xyz"
+        }
+      ],
+      "expected": {
+        "valid": false,
+        "reason": "MARGIN"
+      }
+    },
+    {
+      "id": "ripiano",
+      "custom": {
+        "id": "custom",
+        "label": "Pannello rigido",
+        "size": [
+          310,
+          310,
+          30
+        ],
+        "estimatedMassG": 640,
+        "orientations": [
+          "xyz",
+          "xzy",
+          "yxz",
+          "yzx",
+          "zxy",
+          "zyx"
+        ],
+        "allowedZones": [
+          "main"
+        ],
+        "shape": "box"
+      },
+      "placed": [
+        {
+          "item": "custom",
+          "zone": "main",
+          "min": [
+            -155,
+            25,
+            61
+          ],
+          "orientation": "xyz"
+        }
+      ],
+      "expected": {
+        "valid": false,
+        "reason": "MARGIN"
+      }
+    },
+    {
+      "id": "fine-settimana",
+      "label": "Felpa, caricatore, batteria e ombrello",
+      "placed": [
+        {
+          "item": "laptop13",
+          "zone": "notebook",
+          "min": [
+            -105,
+            28,
+            20
+          ],
+          "orientation": "yxz"
+        },
+        {
+          "item": "sweat",
+          "zone": "main",
+          "min": [
+            -125,
+            20,
+            60
+          ],
+          "orientation": "yxz"
+        },
+        {
+          "item": "charger",
+          "zone": "main",
+          "min": [
+            -45,
+            322,
+            60
+          ],
+          "orientation": "xyz"
+        },
+        {
+          "item": "power",
+          "zone": "main",
+          "min": [
+            -35,
+            80,
+            142
+          ],
+          "orientation": "yxz"
+        },
+        {
+          "item": "umbrella",
+          "zone": "side_r",
+          "min": [
+            163,
+            25,
+            31
+          ],
+          "orientation": "xyz"
+        },
+        {
+          "item": "phone",
+          "zone": "organizer",
+          "min": [
+            -80,
+            33,
+            181
+          ],
+          "orientation": "xyz"
+        }
+      ],
+      "expected": {
+        "valid": true,
+        "cameraBlockers": [],
+        "massWithBagG": 3895
+      }
+    },
+    {
+      "id": "viaggio",
+      "label": "Cuffie, beauty case, borraccia e ombrello",
+      "placed": [
+        {
+          "item": "laptop13",
+          "zone": "notebook",
+          "min": [
+            -105,
+            28,
+            20
+          ],
+          "orientation": "yxz"
+        },
+        {
+          "item": "headset",
+          "zone": "main",
+          "min": [
+            -144,
+            20,
+            60
+          ],
+          "orientation": "xyz"
+        },
+        {
+          "item": "wash",
+          "zone": "main",
+          "min": [
+            -144,
+            212,
+            60
+          ],
+          "orientation": "xyz"
+        },
+        {
+          "item": "bottle",
+          "zone": "side_r",
+          "min": [
+            163,
+            25,
+            16
+          ],
+          "orientation": "xyz"
+        },
+        {
+          "item": "umbrella",
+          "zone": "main",
+          "min": [
+            86,
+            20,
+            60
+          ],
+          "orientation": "xyz"
+        },
+        {
+          "item": "glasses",
+          "zone": "top",
+          "min": [
+            -85,
+            363,
+            123
+          ],
+          "orientation": "xyz"
+        }
+      ],
+      "expected": {
+        "valid": true,
+        "cameraBlockers": [],
+        "massWithBagG": 3905
+      }
+    },
+    {
+      "id": "ombrello-sinistra",
+      "label": "Ombrello a sinistra: il coperchio non si apre",
+      "placed": [
+        {
+          "item": "umbrella",
+          "zone": "side_l",
+          "min": [
+            -213,
+            25,
+            31
+          ],
+          "orientation": "xyz"
+        }
+      ],
+      "expected": {
+        "valid": true,
+        "cameraBlockers": [],
+        "massWithBagG": 1455,
+        "lidBlockers": [
+          "umbrella"
+        ]
+      }
+    }
+  ]
+}

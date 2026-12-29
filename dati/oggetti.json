@@ -1,0 +1,304 @@
+{
+  "units": "mm",
+  "massUnit": "g",
+  "method": "Buste rettangolari conservative, anche per i cilindri. Dimensioni indicative e masse di esempio.",
+  "items": [
+    {
+      "id": "laptop16",
+      "label": "Notebook 16″",
+      "size": [
+        355,
+        250,
+        18
+      ],
+      "estimatedMassG": 1950,
+      "shape": "box",
+      "allowedZones": [
+        "notebook",
+        "main"
+      ],
+      "orientations": [
+        "yxz",
+        "xyz"
+      ],
+      "compressible": false
+    },
+    {
+      "id": "laptop13",
+      "label": "Notebook 13″",
+      "size": [
+        300,
+        210,
+        15
+      ],
+      "estimatedMassG": 1320,
+      "shape": "box",
+      "allowedZones": [
+        "notebook",
+        "main"
+      ],
+      "orientations": [
+        "yxz",
+        "xyz"
+      ],
+      "compressible": false
+    },
+    {
+      "id": "tablet",
+      "label": "Tablet",
+      "size": [
+        250,
+        180,
+        7
+      ],
+      "estimatedMassG": 490,
+      "shape": "box",
+      "allowedZones": [
+        "tablet",
+        "main"
+      ],
+      "orientations": [
+        "yxz",
+        "xyz"
+      ],
+      "compressible": false
+    },
+    {
+      "id": "phone",
+      "label": "Smartphone",
+      "size": [
+        160,
+        75,
+        8
+      ],
+      "estimatedMassG": 185,
+      "shape": "box",
+      "allowedZones": [
+        "organizer",
+        "back",
+        "main"
+      ],
+      "orientations": [
+        "xyz",
+        "yxz"
+      ],
+      "compressible": false
+    },
+    {
+      "id": "headset",
+      "label": "Cuffie in custodia",
+      "size": [
+        220,
+        190,
+        80
+      ],
+      "estimatedMassG": 360,
+      "shape": "box",
+      "allowedZones": [
+        "main"
+      ],
+      "orientations": [
+        "xyz",
+        "yxz"
+      ],
+      "compressible": false
+    },
+    {
+      "id": "camera",
+      "label": "Fotocamera",
+      "size": [
+        140,
+        100,
+        120
+      ],
+      "estimatedMassG": 760,
+      "shape": "box",
+      "allowedZones": [
+        "main"
+      ],
+      "orientations": [
+        "xyz",
+        "xzy",
+        "yzx",
+        "zyx"
+      ],
+      "compressible": false
+    },
+    {
+      "id": "lens",
+      "label": "Obiettivo",
+      "size": [
+        80,
+        120,
+        80
+      ],
+      "estimatedMassG": 420,
+      "shape": "cylinderY",
+      "allowedZones": [
+        "main"
+      ],
+      "orientations": [
+        "xyz",
+        "yxz",
+        "xzy"
+      ],
+      "compressible": false
+    },
+    {
+      "id": "bottle",
+      "label": "Borraccia vuota",
+      "size": [
+        80,
+        260,
+        80
+      ],
+      "estimatedMassG": 285,
+      "shape": "cylinderY",
+      "allowedZones": [
+        "side_r",
+        "side_l",
+        "main"
+      ],
+      "orientations": [
+        "xyz"
+      ],
+      "compressible": false
+    },
+    {
+      "id": "book",
+      "label": "Libro",
+      "size": [
+        210,
+        150,
+        30
+      ],
+      "estimatedMassG": 455,
+      "shape": "box",
+      "allowedZones": [
+        "main"
+      ],
+      "orientations": [
+        "xyz",
+        "yxz"
+      ],
+      "compressible": false
+    },
+    {
+      "id": "power",
+      "label": "Batteria esterna",
+      "size": [
+        140,
+        70,
+        20
+      ],
+      "estimatedMassG": 225,
+      "shape": "box",
+      "allowedZones": [
+        "main"
+      ],
+      "orientations": [
+        "xyz",
+        "yxz"
+      ],
+      "compressible": false
+    },
+    {
+      "id": "charger",
+      "label": "Caricatore",
+      "size": [
+        90,
+        90,
+        30
+      ],
+      "estimatedMassG": 190,
+      "shape": "box",
+      "allowedZones": [
+        "main"
+      ],
+      "orientations": [
+        "xyz",
+        "xzy",
+        "zyx"
+      ],
+      "compressible": false
+    },
+    {
+      "id": "glasses",
+      "label": "Custodia occhiali",
+      "size": [
+        170,
+        70,
+        50
+      ],
+      "estimatedMassG": 115,
+      "shape": "box",
+      "allowedZones": [
+        "top",
+        "main"
+      ],
+      "orientations": [
+        "xyz",
+        "yxz"
+      ],
+      "compressible": false
+    },
+    {
+      "id": "umbrella",
+      "label": "Ombrello chiuso",
+      "size": [
+        50,
+        250,
+        50
+      ],
+      "estimatedMassG": 305,
+      "shape": "cylinderY",
+      "allowedZones": [
+        "side_l",
+        "side_r",
+        "main"
+      ],
+      "orientations": [
+        "xyz"
+      ],
+      "compressible": false
+    },
+    {
+      "id": "wash",
+      "label": "Beauty case",
+      "size": [
+        220,
+        140,
+        90
+      ],
+      "estimatedMassG": 370,
+      "shape": "box",
+      "allowedZones": [
+        "main"
+      ],
+      "orientations": [
+        "xyz",
+        "yxz"
+      ],
+      "compressible": false
+    },
+    {
+      "id": "sweat",
+      "label": "Felpa piegata",
+      "size": [
+        300,
+        250,
+        80
+      ],
+      "estimatedMassG": 520,
+      "shape": "box",
+      "allowedZones": [
+        "main"
+      ],
+      "orientations": [
+        "xyz",
+        "yxz"
+      ],
+      "compressible": false
+    }
+  ]
+}

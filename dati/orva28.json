@@ -1,0 +1,225 @@
+{
+  "id": "orva28",
+  "version": "1.1",
+  "units": "mm",
+  "axes": [
+    "+X destra guardando il frontale",
+    "+Y alto",
+    "+Z verso il frontale"
+  ],
+  "origin": "Centro del bordo inferiore posteriore del corpo chiuso",
+  "nominalLitres": 28,
+  "body": {
+    "min": [
+      -160,
+      0,
+      0
+    ],
+    "max": [
+      160,
+      480,
+      196
+    ],
+    "excludes": [
+      "handle",
+      "straps",
+      "expanded_sides"
+    ]
+  },
+  "estimatedEmptyMassG": 1150,
+  "clearance": 2,
+  "hinge": {
+    "point": [
+      -160,
+      0,
+      120
+    ],
+    "axis": [
+      0,
+      1,
+      0
+    ],
+    "openDegrees": -180
+  },
+  "frontZip": {
+    "start": [
+      -146,
+      188,
+      196
+    ],
+    "end": [
+      146,
+      294,
+      196
+    ]
+  },
+  "emblem": {
+    "center": [
+      0,
+      382,
+      196
+    ],
+    "width": 18
+  },
+  "compressionStrapsY": [
+    150,
+    316
+  ],
+  "zones": [
+    {
+      "id": "main",
+      "label": "Vano principale",
+      "min": [
+        -146,
+        18,
+        58
+      ],
+      "max": [
+        146,
+        448,
+        176
+      ],
+      "exit": "+Z",
+      "open": "main_zip+lid_180+straps_off",
+      "frame": "body",
+      "upperLimitAbsXPlusY": 512,
+      "subtract": [
+        "top"
+      ]
+    },
+    {
+      "id": "notebook",
+      "label": "Custodia computer",
+      "min": [
+        -129,
+        26,
+        17
+      ],
+      "max": [
+        129,
+        389,
+        40
+      ],
+      "exit": "+Y",
+      "open": "main_zip+lid_180+straps_off",
+      "frame": "body"
+    },
+    {
+      "id": "tablet",
+      "label": "Custodia tablet",
+      "min": [
+        -101,
+        28,
+        43
+      ],
+      "max": [
+        101,
+        320,
+        55
+      ],
+      "exit": "+Y",
+      "open": "main_zip+lid_180+straps_off",
+      "frame": "body"
+    },
+    {
+      "id": "organizer",
+      "label": "Rete nel coperchio",
+      "min": [
+        -125,
+        30,
+        179
+      ],
+      "max": [
+        125,
+        230,
+        191
+      ],
+      "exit": "+Y",
+      "open": "main_zip+lid_180+mesh_zip",
+      "frame": "lid"
+    },
+    {
+      "id": "top",
+      "label": "Tasca alta",
+      "min": [
+        -88,
+        360,
+        120
+      ],
+      "max": [
+        88,
+        438,
+        176
+      ],
+      "exit": "+Y",
+      "open": "top_zip",
+      "frame": "lid"
+    },
+    {
+      "id": "back",
+      "label": "Tasca lombare",
+      "min": [
+        -95,
+        66,
+        2
+      ],
+      "max": [
+        95,
+        190,
+        14
+      ],
+      "exit": "+Y",
+      "open": "rear_zip",
+      "frame": "body"
+    },
+    {
+      "id": "side_l",
+      "label": "Tasca sinistra estesa",
+      "min": [
+        -246,
+        22,
+        13
+      ],
+      "max": [
+        -160,
+        300,
+        99
+      ],
+      "exit": "+Y",
+      "open": "elastic",
+      "frame": "body",
+      "external": true
+    },
+    {
+      "id": "side_r",
+      "label": "Tasca destra estesa",
+      "min": [
+        160,
+        22,
+        13
+      ],
+      "max": [
+        246,
+        300,
+        99
+      ],
+      "exit": "+Y",
+      "open": "elastic",
+      "frame": "body",
+      "external": true
+    }
+  ],
+  "notes": [
+    "Variante 1.1: via di mezzo fra quote del kit e fotografie. Profondità 196 mm, spalle più tonde, cerniera a Z 120.",
+    "Misure interne proposte per il prototipo. Quote in stato chiuso. L’apertura porta le zone lid nel riferimento del coperchio.",
+    "main è un prisma rastremato con scasso top. Né il guscio né le tasche sono volumi sommabili al valore nominale.",
+    "Le dimensioni delle aperture, i passaggi in movimento, le cinghie e le pareti richiedono convalida sulla mesh finale."
+  ],
+  "shape": {
+    "domeStartY": 300,
+    "domeExponent": 2.85,
+    "baseSeamY": 44,
+    "overOpenDegrees": 6,
+    "feet": 0
+  }
+}

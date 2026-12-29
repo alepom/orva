@@ -1,0 +1,256 @@
+{
+  "id": "orva35",
+  "version": "1.0",
+  "units": "mm",
+  "axes": [
+    "+X destra guardando il frontale",
+    "+Y alto",
+    "+Z verso il frontale"
+  ],
+  "origin": "Centro del bordo inferiore posteriore del corpo chiuso",
+  "nominalLitres": 35,
+  "body": {
+    "min": [
+      -170.0,
+      0,
+      0
+    ],
+    "max": [
+      170.0,
+      550,
+      210
+    ],
+    "excludes": [
+      "handle",
+      "straps",
+      "expanded_sides"
+    ]
+  },
+  "estimatedEmptyMassG": 1480,
+  "clearance": 2,
+  "hinge": {
+    "point": [
+      -170,
+      0,
+      128
+    ],
+    "axis": [
+      0,
+      1,
+      0
+    ],
+    "openDegrees": -180
+  },
+  "frontZip": {
+    "start": [
+      -156,
+      262,
+      210
+    ],
+    "end": [
+      156,
+      374,
+      210
+    ]
+  },
+  "emblem": {
+    "center": [
+      0,
+      448,
+      210
+    ],
+    "width": 18
+  },
+  "compressionStrapsY": [
+    245,
+    383
+  ],
+  "shape": {
+    "domeStartY": 368,
+    "domeExponent": 2.85,
+    "baseSeamY": 184,
+    "overOpenDegrees": 6,
+    "feet": 0,
+    "door": {
+      "min": [
+        -138,
+        21
+      ],
+      "max": [
+        138,
+        167
+      ],
+      "hinge": [
+        0,
+        19,
+        207
+      ],
+      "openDegrees": 97
+    }
+  },
+  "zones": [
+    {
+      "id": "main",
+      "label": "Vano principale",
+      "min": [
+        -156,
+        169,
+        58
+      ],
+      "max": [
+        156,
+        518,
+        190
+      ],
+      "exit": "+Z",
+      "open": "main_zip+lid_180+straps_off",
+      "frame": "body",
+      "upperLimitAbsXPlusY": 592,
+      "subtract": [
+        "top"
+      ]
+    },
+    {
+      "id": "base",
+      "label": "Scomparto basso",
+      "min": [
+        -156,
+        18,
+        58
+      ],
+      "max": [
+        156,
+        166,
+        190
+      ],
+      "exit": "+Z",
+      "open": "base_zip",
+      "frame": "body"
+    },
+    {
+      "id": "notebook",
+      "label": "Custodia computer",
+      "min": [
+        -129,
+        26,
+        17
+      ],
+      "max": [
+        129,
+        389,
+        40
+      ],
+      "exit": "+Y",
+      "open": "main_zip+lid_180+straps_off",
+      "frame": "body"
+    },
+    {
+      "id": "tablet",
+      "label": "Custodia tablet",
+      "min": [
+        -101,
+        28,
+        43
+      ],
+      "max": [
+        101,
+        320,
+        55
+      ],
+      "exit": "+Y",
+      "open": "main_zip+lid_180+straps_off",
+      "frame": "body"
+    },
+    {
+      "id": "organizer",
+      "label": "Rete nel coperchio",
+      "min": [
+        -125,
+        178,
+        193
+      ],
+      "max": [
+        125,
+        344,
+        205
+      ],
+      "exit": "+Y",
+      "open": "main_zip+lid_180+mesh_zip",
+      "frame": "lid"
+    },
+    {
+      "id": "top",
+      "label": "Tasca alta",
+      "min": [
+        -88,
+        430,
+        134
+      ],
+      "max": [
+        88,
+        508,
+        190
+      ],
+      "exit": "+Y",
+      "open": "top_zip",
+      "frame": "lid"
+    },
+    {
+      "id": "back",
+      "label": "Tasca lombare",
+      "min": [
+        -95,
+        76,
+        2
+      ],
+      "max": [
+        95,
+        200,
+        14
+      ],
+      "exit": "+Y",
+      "open": "rear_zip",
+      "frame": "body"
+    },
+    {
+      "id": "side_l",
+      "label": "Tasca sinistra estesa",
+      "min": [
+        -256,
+        22,
+        13
+      ],
+      "max": [
+        -170,
+        300,
+        99
+      ],
+      "exit": "+Y",
+      "open": "elastic",
+      "frame": "body",
+      "external": true
+    },
+    {
+      "id": "side_r",
+      "label": "Tasca destra estesa",
+      "min": [
+        170,
+        22,
+        13
+      ],
+      "max": [
+        256,
+        300,
+        99
+      ],
+      "exit": "+Y",
+      "open": "elastic",
+      "frame": "body",
+      "external": true
+    }
+  ],
+  "notes": [
+    "Modello dimostrativo «Viaggio»: coperchio a libro e scomparto basso con sportello e zip propria.",
+    "Il tramezzo imbottito separa lo scomparto dal vano principale. Pesi e prezzo di fantasia."
+  ]
+}
