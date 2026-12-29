@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'; import { strict as assert } from 'node:assert'; import { Motore, gira } from '../src/motore.ts'
 const leggi = f => JSON.parse(readFileSync(new URL(`../dati/${f}.json`, import.meta.url), 'utf8')), MOD = process.argv[2] ?? '28', z = leggi('orva' + MOD), cat = leggi('oggetti').items, casi = MOD === '28' ? leggi('scenari').cases : leggi('scenari' + MOD).cases.map(c => ({ ...c, expected: { valid: true } }))
 const m = new Motore(z, cat), vani = new Map(z.zones.map(v => [v.id, v])), it = new Map(cat.map(o => [o.id, o])), ammessi = o => { const a = o.allowedZones.filter(q => vani.has(q)); return vani.has('base') && a.includes('main') ? [...a, 'base'] : a }, uid = c => c.placed.map((p, i) => ({ ...p, uid: `${p.item}-${i}` }))
-function valido(pose) {   // seconda scrittura delle regole del kit
+function valido(pose) {   // seconda scrittura delle regole
   const S = pose.map(p => { const s = [...p.orientation].map(k => it.get(p.item).size['xyz'.indexOf(k)]); return { ...p, max: p.min.map((n, i) => n + s[i]) } })
   for (const [i, b] of S.entries()) { const v = vani.get(b.zone); assert(ammessi(it.get(b.item)).includes(b.zone)); assert(it.get(b.item).orientations.includes(b.orientation))
     for (let k = 0; k < 3; k++) assert(b.min[k] >= v.min[k] + 2 && b.max[k] <= v.max[k] - 2, `${b.item} esce da ${b.zone}`)

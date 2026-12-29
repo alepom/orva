@@ -55,10 +55,10 @@ export class Trascina {
     for (const [k, c] of this.u.cose.cose) { if (c.fase !== 'dentro') continue; const s = this.u.motore.oggetto(c.posa.item).size, m = new T.Matrix4().copy(c.g.matrixWorld), q = r.clone().applyMatrix4(m.clone().invert()), b = new T.Box3(new T.Vector3(...s).multiplyScalar(-.0005), new T.Vector3(...s).multiplyScalar(.0005)); if (q.intersectBox(b, v)) { const n = v.applyMatrix4(m).distanceTo(r.origin); if (n < d) { d = n; uid = k } } }
     return uid
   }
-  /** Bocca dello zaino sotto il puntatore, con il punto nelle quote del kit. */
+  /** Bocca dello zaino sotto il puntatore, con il punto nelle quote di progetto. */
   private bocca(x: number, y: number) {
     const r = this.punta(x, y); let meglio: { b: Bocca; p: [number, number]; d: number } | null = null
-    for (const b of bocche(this.u.motore.zaino)) { const m = this.u.cose.kitMondo(b.frame), q = r.clone().applyMatrix4(m.clone().invert()), t = (b.z / 1000 - q.origin.z) / q.direction.z; if (!(t > 0)) continue; const v = q.at(t, new T.Vector3()), k: [number, number] = [v.x * 1000, v.y * 1000]; if (k[0] < b.x[0] || k[0] > b.x[1] || k[1] < b.y[0] || k[1] > b.y[1]) continue; const d = v.applyMatrix4(m).distanceTo(r.origin); if (!meglio || d < meglio.d) meglio = { b, p: k, d } }
+    for (const b of bocche(this.u.motore.zaino)) { const m = this.u.cose.quoteMondo(b.frame), q = r.clone().applyMatrix4(m.clone().invert()), t = (b.z / 1000 - q.origin.z) / q.direction.z; if (!(t > 0)) continue; const v = q.at(t, new T.Vector3()), k: [number, number] = [v.x * 1000, v.y * 1000]; if (k[0] < b.x[0] || k[0] > b.x[1] || k[1] < b.y[0] || k[1] > b.y[1]) continue; const d = v.applyMatrix4(m).distanceTo(r.origin); if (!meglio || d < meglio.d) meglio = { b, p: k, d } }
     return meglio
   }
   private muovi(e: PointerEvent) {
@@ -86,7 +86,7 @@ export class Trascina {
   suggerisci(testo: string) { if (!this.p?.mossa) this.scrivi(testo) }
   private disegna(q: Posa | null) {
     const l = this.sagoma, v = this.velo; l.visible = v.visible = !!q; if (!q) return; const s = this.u.motore.scatola(q), d = s.max.map((n, i) => (n - s.min[i]) / 1000) as Terna, c = s.max.map((n, i) => (n + s.min[i]) / 2000) as Terna
-    this.u.cose.kitMondo(this.u.motore.vano(q.zone).frame).multiply(new T.Matrix4().makeTranslation(...c)).decompose(l.position, l.quaternion, l.scale); l.scale.set(...d); v.position.copy(l.position); v.quaternion.copy(l.quaternion); v.scale.copy(l.scale)
+    this.u.cose.quoteMondo(this.u.motore.vano(q.zone).frame).multiply(new T.Matrix4().makeTranslation(...c)).decompose(l.position, l.quaternion, l.scale); l.scale.set(...d); v.position.copy(l.position); v.quaternion.copy(l.quaternion); v.scale.copy(l.scale)
   }
   private lascia() {
     const p = this.p!, { u } = this; if (!p.mossa) { this.fine(); if (p.da) u.clic(p.uid, null); return } this.firma = ''; this.passo(); const { posto, dentro, tela } = p, aperto = u.aperto(); this.fine()

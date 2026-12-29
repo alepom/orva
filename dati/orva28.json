@@ -210,8 +210,8 @@
     }
   ],
   "notes": [
-    "Variante 1.1: via di mezzo fra quote del kit e fotografie. Profondità 196 mm, spalle più tonde, cerniera a Z 120.",
-    "Misure interne proposte per il prototipo. Quote in stato chiuso. L’apertura porta le zone lid nel riferimento del coperchio.",
+    "Variante 1.1. Profondità 196 mm, spalle più tonde, cerniera a Z 120.",
+    "Misure interne del prototipo. Quote in stato chiuso. L’apertura porta le zone lid nel riferimento del coperchio.",
     "main è un prisma rastremato con scasso top. Né il guscio né le tasche sono volumi sommabili al valore nominale.",
     "Le dimensioni delle aperture, i passaggi in movimento, le cinghie e le pareti richiedono convalida sulla mesh finale."
   ],

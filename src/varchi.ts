@@ -1,6 +1,6 @@
 import * as T from 'three'
 import type { Terna, Vano } from './motore'
-/** Da dove passano gli oggetti: zip che si aprono, custodie che si sollevano, e il percorso per entrare e uscire. Quote del kit, in mm. */
+/** Da dove passano gli oggetti: zip che si aprono, custodie che si sollevano, e il percorso per entrare e uscire. Quote in mm. */
 export type Varco = 'top' | 'organizer' | 'notebook' | 'tablet'
 export const VARCHI: Varco[] = ['top', 'organizer', 'notebook', 'tablet']
 export const eVarco = (z: string): z is Varco => (VARCHI as string[]).includes(z)

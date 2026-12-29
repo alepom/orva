@@ -1,4 +1,4 @@
-// Test di riferimento del brief. Esecuzione locale, senza dipendenze esterne.
+// Casi di riferimento. Esecuzione locale, senza dipendenze esterne.
 // Questo modello verifica pose assegnate. Non risolve il problema di impacchettamento.
 import {readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';

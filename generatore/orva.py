@@ -86,7 +86,7 @@ def materiali(tinta='salvia'):
 # ---------------------------------------------------------------- profilo frontale
 RB, YS, ES = 32.0, float(FORMA['domeStartY']), FORMA['domeExponent']            # raggio in basso; quota ed esponente della cupola
 def profilo():
-    """Superellisse in alto, adattata al contorno misurato in R03."""
+    """Superellisse in alto, adattata al contorno misurato."""
     a = lambda cx, cy, r, i, f: [(cx+r*math.cos(t), cy+r*math.sin(t)) for t in np.linspace(math.radians(i), math.radians(f), 40)]
     t = np.linspace(0, math.pi/2, 160); alto = [(W*math.cos(q)**(2/ES), YS+(H-YS)*math.sin(q)**(2/ES)) for q in t[1:-1]]+[(0., H)]
     d = [(x, 0.) for x in np.linspace(0, W-RB, 30, False)]+a(W-RB, RB, RB, -90, 0)+[(W, y) for y in np.linspace(RB, YS, 60)[1:]]+alto
@@ -303,7 +303,7 @@ def fondo(B, M, corpo, coperchio):
                 p, n = ammorbidisci(c[q, :3], 3), c[q, 3:6]
                 if tipo == 'orlo': tubo(f'base_welt_{nome}{k}', p+n*.5, n, tondo(1.5, 8, 1.1), M['fondo'], pad)
                 else: semina(f'base_stitch_{nome}{k}', p+n*.25, n, 4.2, (2.9, .75, .7), M['filo'], pad)
-# Profilo della borraccia (quota, raggio) e suo asse nella tasca destra, dalle quote del kit
+# Profilo della borraccia (quota, raggio) e suo asse nella tasca destra, dalle quote di progetto
 BORRACCIA = dict(asse=(W+47., 56.), fondo=25., profilo=([25, 29, 34, 200, 206, 213, 221, 229, 236, 242, 300], [37.4, 39.2, 39.9, 39.9, 38.9, 36.1, 31.6, 27, 24.1, 23.2, 23.2]))
 def tubo_v(p, nrm, sez):
     """Vertici di tubo() lungo un altro percorso, per le chiavi di forma."""
@@ -439,7 +439,7 @@ def pose(caso):
     for q in next(c for c in leggi(SCENARI)['cases'] if c['id'] == caso)['placed']: a = np.array(q['min'], float); r.append((q['item'], q['zone'], a, a+np.array([it[q['item']]['size']['xyz'.index(k)] for k in q['orientation']], float)))
     return r
 def carica(cosa, corpo):
-    """Oggetti nello zaino: solo i dispositivi, oppure una disposizione completa del kit."""
+    """Oggetti nello zaino: solo i dispositivi, oppure una disposizione completa."""
     if cosa == 'nessuno': return
     bpy.context.scene.frame_set(0); gr = gruppo('cargo', corpo)
     k = 'foto-A' if cosa == 'dispositivi' else cosa; orient = {q['item']: q['orientation'] for q in next(c for c in json.loads((APP/f'dati/{SCENARI}.json').read_text(encoding='utf-8'))['cases'] if c['id'] == k)['placed']}

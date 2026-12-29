@@ -93,7 +93,7 @@ export class Visita {
   passo(dt: number) {
     const { u } = this, c = u.camera; if (this.dopo && u.pronto()) { const f = this.dopo; this.dopo = null; f() }
     if (this.fase === 'avvicina' && !this.volo && u.pronto()) {
-      u.radice.updateMatrixWorld(true); this.W = u.cose.kitMondo('body'); const a = this.W.clone().invert().multiply(u.cose.kitMondo('lid')).elements; this.pas = new Passaggi(u.motore, u.pose(), u.motore.zaino.hinge.axis[0] ? Math.atan2(a[6], a[5]) : Math.atan2(a[2], a[0])); this.dove = this.soglia; const s = this.pas.praticabile ? this.cerca(this.prima) ?? this.cerca('panoramica') : null
+      u.radice.updateMatrixWorld(true); this.W = u.cose.quoteMondo('body'); const a = this.W.clone().invert().multiply(u.cose.quoteMondo('lid')).elements; this.pas = new Passaggi(u.motore, u.pose(), u.motore.zaino.hinge.axis[0] ? Math.atan2(a[6], a[5]) : Math.atan2(a[2], a[0])); this.dove = this.soglia; const s = this.pas.praticabile ? this.cerca(this.prima) ?? this.cerca('panoramica') : null
       if (!s) { this.taglia('Lo zaino è troppo pieno per passare fra gli oggetti: ecco la sezione.'); return true }
       this.fuori = c.position.clone(); this.fovFuori = c.fov; this.qui = this.prima; this.prima = 'panoramica'; this.bottoni(); this.racconta(); this.parti(s, () => { this.fase = 'dentro' }, this.fuori) }
     const k0 = this.dentro, v = this.volo

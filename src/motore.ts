@@ -1,4 +1,4 @@
-/** Motore di riempimento: solo numeri, nessuna scena. Quote in millimetri, zaino chiuso, assi del kit (X destra, Y alto, Z fronte). */
+/** Motore di riempimento: solo numeri, nessuna scena. Quote in millimetri, zaino chiuso, assi (X destra, Y alto, Z fronte). */
 export type Terna = [number, number, number]
 export interface Oggetto { id: string; label: string; size: Terna; estimatedMassG: number | null; shape: string; allowedZones: string[]; orientations: string[] }
 export interface Vano { id: string; label: string; min: Terna; max: Terna; exit: string; open: string; frame: 'body' | 'lid'; upperLimitAbsXPlusY?: number; subtract?: string[]; external?: boolean }
@@ -39,7 +39,7 @@ export class Motore {
   scatola(p: Posa): Scatola { const s = gira(this.oggetto(p.item).size, p.orientation); return { ...p, max: p.min.map((n, i) => n + s[i]) as Terna } }
   private urta(a: { min: Terna; max: Terna }, b: { min: Terna; max: Terna }, assi: readonly number[] = ASSI) { const g = this.zaino.clearance; return assi.every(k => a.min[k] < b.max[k] + g && b.min[k] < a.max[k] + g) }
 
-  /** Regole del kit per una posa, dato ciò che c'è già. */
+  /** Regole per una posa, dato ciò che c'è già. */
   regola(b: Scatola, altri: Scatola[]): Motivo | null {
     const o = this.oggetto(b.item), z = this.vano(b.zone), g = this.zaino.clearance
     if (!o.orientations.includes(b.orientation)) return 'ROTATION'

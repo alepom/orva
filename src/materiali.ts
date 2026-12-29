@@ -5,7 +5,7 @@ export type Trame = Record<string, { lato: number; media: number; rug: number }>
 export const uni = { rimbalzo: { value: 1 }, /** foglie e finestra viste dal sole, già sfumate: servono mentre la scena si muove */ fronde: { value: null as T.Texture | null }, frondeM: { value: new T.Matrix4() }, frondeSi: { value: 0 }, /** raggi X: quanto è trasparente lo zaino, e il seme che cambia a ogni fotogramma accumulato */ velo: { value: 0 }, seme: { value: 0 }, /** visita: luce che rimbalza fra fodera e oggetti, che da fuori non si nota */ dentro: { value: 0 } }
 /** Luce rimbalzata dentro la fodera, che le sole luci dirette non vedono (irradianza lineare). */
 const RIMBALZO: Record<string, [number, number, number]> = { lining: [.62, .30, .15], thread_int: [.5, .3, .15], mesh_fine: [.12, .09, .07], obj_linen: [.1, .06, .04] }
-/** Riflesso radente misurato contro il rendering di Blender (prove/M1). */
+/** Riflesso radente misurato contro il rendering di Blender. */
 const TARATURA: Record<string, number> = { oak: .34, mineral: .5, carta: .5 }
 
 let luci = T.ShaderChunk.lights_fragment_begin.replace('IncidentLight directLight;', 'IncidentLight directLight; vec2 riflVede = vec2( 1e-5 ), cielo = vec2( 1e-5 ); vec3 riflDir = reflect( - geometryViewDir, geometryNormal ); vec3 suMondo = ( viewMatrix * vec4( 0., 1., 0., 0. ) ).xyz; float quota = dot( - vViewPosition, suMondo ) + cameraPosition.y;')

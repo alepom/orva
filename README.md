@@ -48,7 +48,7 @@ npm run dev
 | `src/resa.ts`, `materiali.ts`, `luce.ts` | Luci, ombre e materiali. A scena ferma l'immagine si affina accumulando fotogrammi |
 | `src/visita.ts`, `racconto.ts`, `trascina.ts` | Visita interna, recupero animato, trascinamento |
 | `src/confronto.ts`, `link.ts`, `cesta.ts` | Confronto fra modelli, link condivisibile, carrello |
-| `verifica/` | Prove automatiche |
+| `verifica/` | Prove automatiche e script che generano i dati di esempio |
 
 ### Rigenerare i modelli
 
@@ -78,7 +78,7 @@ Servono Node 24 o successivi.
 - Con carichi molto pieni la ricerca si ferma dopo un numero fisso di tentativi: può dire che un oggetto non ci sta anche se un incastro esiste. È raro: una lista su 450 nelle prove.
 - I volumi residui sono una stima.
 
-## Pubblicazione
+## Pubblicazione del sito
 
 GitHub Pages: avvia a mano il flusso "Pubblica su GitHub Pages" dalla scheda *Actions*, oppure:
 

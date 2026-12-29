@@ -53,7 +53,7 @@ def fodera_corpo(M, corpo):
     b = righe[-1]; righe += [np.c_[g.C0+(b[:, :2]-g.C0)*q, np.full(len(p), 15.4)] for q in (.96, .7, .4, .02)]
     superficie('lining_body', righe, M['fodera'], corpo, tappo=True, verso=(0, 235, ZC+80), piani=27); q = np.c_[p-n*8.0, np.full(len(p), ZC-15.)]; n3 = np.c_[-n, np.zeros(len(n))]; g.semina('lining_body_stitch', np.vstack([q, q[:1]])+np.vstack([n3, n3[:1]])*.0, np.vstack([n3, n3[:1]]), 4.2, (2.9, .8, .75), M['filo_int'], corpo)
 def imbottitura(M, corpo):
-    """Bordo imbottito lungo tutta la parete, come in R02; in basso è più spesso e fa da base agli oggetti."""
+    """Bordo imbottito lungo tutta la parete; in basso è più spesso e fa da base agli oggetti."""
     p, n, s = g.PR, g.NR, g.SR; giu = g.liscio(.55, 1., -n[:, 1]) if n[np.argmin(p[:, 1]), 1] < 0 else g.liscio(.55, 1., n[:, 1]); L = float(np.linalg.norm(np.diff(np.vstack([p, p[:1]]), axis=0), axis=1).sum()); k = round(L/52); d = np.abs((s/L*k+.5) % 1-.5)*L/k
     t = 5.6+6.9*giu*g.FORMA.get('padding', 1.)-1.7*np.exp(-(d/3.0)**2)-.5*np.exp(-(d/11)**2); z0, z1 = g.Z_['main']['min'][2]-.4, g.ZC-19.5; R = []
     for a in np.linspace(0, math.pi, 25):   # sezione gonfia: piena al centro, chiusa sulla parete

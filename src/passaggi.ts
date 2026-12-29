@@ -1,5 +1,5 @@
 import { cammino, type Motore, type Posa, type Terna, type Vano, type Zaino } from './motore.ts'
-/** Dove può passare chi guarda: solo numeri, nessuna scena. Quote del kit in mm, riferite al corpo, con il coperchio socchiuso di `angolo` radianti. */
+/** Dove può passare chi guarda: solo numeri, nessuna scena. Quote in mm, riferite al corpo, con il coperchio socchiuso di `angolo` radianti. */
 export interface Sosta { p: Terna; verso: Terna; via: Terna[]; vista: number; /** cosa mettere a fuoco, se non ciò che sta al centro */ fuoco?: Terna }
 interface Scatola { min: Terna; max: Terna; lid: boolean; uid: string; /** copre la vista anche se non è un oggetto */ opaco?: boolean }
 const PASSO = 10

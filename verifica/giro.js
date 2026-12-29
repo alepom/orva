@@ -4,5 +4,5 @@ window.at = ms => new Promise(r => setTimeout(r, ms)); window.fino = async (f, m
 window.fermo = () => fino(() => orva.tempo() === orva.meta() && !orva.via() && !orva.cose.inMoto && orva.esame.esploso === (orva.esame.veste === 'esploso' ? 1 : 0))
 /** Scatta e salva: solo con SCATTI attivo nel server di sviluppo. */
 window.foto = (n, q = 48) => orva.scatto(n, 1164, 770, q)
-/** Punto dello schermo in cui si vede un oggetto, o una quota del kit (mm) nel corpo o nel coperchio. */
-window.dove = (uid, frame = 'body') => { const c = orva.c, v = typeof uid === 'string' ? orva.cose.centro(orva.pose().find(p => p.item === uid || p.uid === uid).uid) : orva.B(0, 0, 0).set(uid[0] / 1000, uid[1] / 1000, uid[2] / 1000).applyMatrix4(orva.cose.kitMondo(frame)); c.updateMatrixWorld(); v.project(c); const r = document.getElementById('scena').getBoundingClientRect(); return [Math.round(r.left + (v.x + 1) / 2 * r.width), Math.round(r.top + (1 - v.y) / 2 * r.height)] }
+/** Punto dello schermo in cui si vede un oggetto, o una quota in mm nel corpo o nel coperchio. */
+window.dove = (uid, frame = 'body') => { const c = orva.c, v = typeof uid === 'string' ? orva.cose.centro(orva.pose().find(p => p.item === uid || p.uid === uid).uid) : orva.B(0, 0, 0).set(uid[0] / 1000, uid[1] / 1000, uid[2] / 1000).applyMatrix4(orva.cose.quoteMondo(frame)); c.updateMatrixWorld(); v.project(c); const r = document.getElementById('scena').getBoundingClientRect(); return [Math.round(r.left + (v.x + 1) / 2 * r.width), Math.round(r.top + (1 - v.y) / 2 * r.height)] }

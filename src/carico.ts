@@ -51,10 +51,10 @@ export class Carico {
   /** Centro dell'oggetto quando sta al suo posto, nel mondo. */
   centro(uid: string) { const c = this.cose.get(uid)!, n = this.padre(this.destinazione(c)); return new T.Vector3().setFromMatrixPosition(this.locale(this.destinazione(c), 0)).applyMatrix4(n.matrixWorld) }
   private destinazione(c: Cosa) { return c.dopo && typeof c.dopo === 'object' ? c.dopo : c.posa }
-  /** Dalle quote del kit, in metri, al mondo: per il corpo o per il coperchio. */
-  kitMondo(frame: 'body' | 'lid') { const n = this.nodo(frame); n.updateWorldMatrix(true, false); return frame === 'lid' ? new T.Matrix4().multiplyMatrices(n.matrixWorld, this.lid0) : n.matrixWorld.clone() }
+  /** Dalle quote di progetto, in metri, al mondo: per il corpo o per il coperchio. */
+  quoteMondo(frame: 'body' | 'lid') { const n = this.nodo(frame); n.updateWorldMatrix(true, false); return frame === 'lid' ? new T.Matrix4().multiplyMatrices(n.matrixWorld, this.lid0) : n.matrixWorld.clone() }
   /** Altezza del bordo del corpo nel mondo, a zaino disteso. */
-  bordo() { const z = this.motore.zaino; return new T.Vector3(0, z.body.max[1] / 2000, (z.hinge.point[2] + 4) / 1000).applyMatrix4(this.kitMondo('body')).y }
+  bordo() { const z = this.motore.zaino; return new T.Vector3(0, z.body.max[1] / 2000, (z.hinge.point[2] + 4) / 1000).applyMatrix4(this.quoteMondo('body')).y }
   /** Orientamento nel mondo di una posa: serve all'oggetto tenuto in mano. */
   verso(p: Posa) { return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().extractRotation(new T.Matrix4().multiplyMatrices(this.padre(p).matrixWorld, this.nelNodo(p.zone, this.matrice(p))))) }
   /** Porta la scena alla disposizione indicata; con `mosso` gli oggetti entrano ed escono dal loro varco. */
