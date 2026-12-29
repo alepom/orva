@@ -4,6 +4,10 @@
 
 ![I tre zaini, chiusi e aperti, con gli stessi oggetti dentro](docs/tre-modelli.jpg)
 
+**Video, 77 secondi con musica:**
+
+[![Guarda il video](docs/video.jpg)](https://alepom.github.io/orva/orva.mp4)
+
 Uno zaino in 3D da provare prima di sceglierlo. Metti dentro quello che porti di solito: l'app trova un posto a ogni oggetto, ti dice che cosa resta fuori e ti mostra come recuperarlo.
 
 I modelli sono costruiti in Blender con script Python e si esplorano in tempo reale nel browser. L'unica libreria nella pagina è Three.js.
