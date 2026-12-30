@@ -44,6 +44,9 @@ export const SUPERFICIE = `{ vec3 n0 = nonPerturbedNormal, P = - vViewPosition, 
   float po = uUso.y * sg.b * ( .35 + .65 * g1.b ) + uUso.y * .05 * incavo; diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .42, .39, .34 ), po * .30 ); roughnessFactor = mix( roughnessFactor, .95, po * .6 ); metalnessFactor *= 1. - po * .5;
   segno = uUso2.x * sg.r * smoothstep( .35, .65, g1.a * .7 + g2.a * .3 ); roughnessFactor += segno * .16; float gr = uUso2.y * sg.g * smoothstep( .38, .6, g1.b ); roughnessFactor = clamp( roughnessFactor + gr * .10, .03, 1. ); diffuseColor.rgb *= 1. - gr * .10;
   float taglio = 1. - abs( dot( normalize( vViewPosition ), n0 ) ); diffuseColor.rgb *= 1. + uUso2.z * taglio * taglio * taglio * 1.6;
+  #ifdef FOGLIA
+    diffuseColor.rgb *= .85 + .5 * g2.r; if ( ! gl_FrontFacing ) { diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .20, .225, .15 ), .6 ); roughnessFactor = .75; }   // il rovescio dell'ulivo è chiaro e opaco
+  #endif
   #ifdef CUCITO
   { vec4 cu = texture( tCuci, ( vRip - uCuciMin ) * uCuciK ); float w = cu.a; vec3 ve = ( cu.rgb * 255. - 127. ) * 12. / 127., c = vRip + ve; float d = length( ve );
     // la stoffa si arriccia di traverso al filo: il rumore si legge sul punto di cucitura più vicino, così ogni piega corre diritta

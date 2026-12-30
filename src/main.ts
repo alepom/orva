@@ -146,7 +146,7 @@ async function avvia() {
     torna: () => { const q = prima1!; prima1 = null; const d = new T.Vector3(0, 0, -1).applyQuaternion(c.quaternion); oc.target.copy(c.position).addScaledVector(d, .7); oc.enabled = true; meta = q.meta; vista = q.vista; ambienta(); zoomma(); if (fermo) poni(meta); vola(q.v, 1.8, q.posto) },
     sezione: si => { if (si && !taglia) lama = PIENO; taglia = si; if (!si) { lama = PIENO; mat.taglio(null); cose.rifai() } tocca = true }, recupera: uid => recupera(uid), toccato: f => { tocca = true; if (f) resa.riparti(true) } })
   const aria = new Aria(resa.sole, mobile ? 9 : 16, mobile ? 220 : 420); s.add(aria.g)
-  const LENTE = .0021   // raggio del diaframma in rapporto alla distanza: lo zaino resta nitido, il fondo si ammorbidisce appena
+  const LENTE = .0034   // raggio del diaframma in rapporto alla distanza: lo zaino resta nitido, il fondo si ammorbidisce appena
   /** Luce, sfondo, ombre e lente seguono quanto si è dentro. */
   const ambienta = () => { const k = visita.dentro, vic = visita.guida; uni.dentro.value = k; resa.esposizione = 2 ** (LUCI[luceOra].espo + .68 * k); resa.vicino(vic); const n = vic ? .003 : .05; if (c.near !== n) { c.near = n; c.updateProjectionMatrix() } const f = k > .55 ? stanze.get(luceOra)!.env : sfondo; if (s.background !== f) { s.background = f; s.backgroundBlurriness = .16 } if (vic) resa.lente = k > .98 ? .0009 : 0 }
   resa.ritocca = () => aria.aggiorna(visita.guida ? visita.dentro * aria.piena : 0, resa.centro, resa.versoSole, tela.height)

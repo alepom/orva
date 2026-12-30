@@ -16,6 +16,9 @@ let luci = T.ShaderChunk.lights_fragment_begin.replace('IncidentLight directLigh
   // luce 0 = sole; le altre campionano la stanza: sui materiali lucidi il loro riflesso arriva già dal panorama
   luci = luci.slice(0, j) + `{ vec3 rifl = reflectedLight.directSpecular;
     if ( UNROLLED_LOOP_INDEX == 0 && uFrondeSi > .5 ) directLight.color *= 1. - texture2D( tFronde, ( uFrondeM * vec4( - vViewPosition, 1. ) ).xy ).r;
+    #ifdef FOGLIA
+    if ( UNROLLED_LOOP_INDEX == 0 ) reflectedLight.directDiffuse += max( dot( - geometryNormal, directLight.direction ), 0. ) * directionalLights[ 0 ].color * material.diffuseColor * vec3( 1.25, 1.7, .55 ) * RECIPROCAL_PI;   // la foglia lascia passare il sole
+    #endif
     // la luce che sale dal tavolo si spegne dove lo zaino gli sta sopra
     if ( UNROLLED_LOOP_INDEX > 0 && dot( directLight.direction, suMondo ) < 0. ) directLight.color *= mix( .12, 1., smoothstep( 0., .16, quota ) ) * ( 1. - uGI );
     // quanta stanza vede il riflesso: le luci campionate vicine alla sua direzione dicono se qualcosa la copre
@@ -76,12 +79,13 @@ export class Materiali {
     if (d.trama) {
       const q = this.trame[d.trama], passo = (d.scala ?? 1) / q.lato * 1; m.map = this.t(d.trama, 'colore', passo, d.tinge === false); m.normalMap = this.t(d.trama, 'normale', passo); m.roughnessMap = this.t(d.trama, 'rugosita', passo)
       if (d.tinge === false) m.color.set(0xffffff); else m.color.multiplyScalar(1 / q.media); m.roughness = d.rug / q.rug; const f = d.forza ?? 1; m.normalScale.set(f, -f)
-      if (d.pieghe) { const L = this.trame.grinze.lato; defs.PIEGHE = ''; pieghe = this.t('grinze', 'pendenza', 1); up.set(1 / (passo * L), d.pieghe / 4.4) }
+      if (d.pieghe) { const L = this.trame.grinze.lato; defs.PIEGHE = ''; pieghe = this.t('grinze', 'pendenza', 1); up.set(1 / (passo * L), d.pieghe / 4.4 * (nome === 'shell' ? 1.75 : 1.2)) }
     }
     // lucidi: riflesso dal panorama. Opachi: riflesso dalle luci campionate, che rispettano le ombre
     const opaco = !vetro && d.met < .5 && d.rug > .42 && !(coat > .5); m.envMapIntensity = opaco ? 0 : 1; const r = RIMBALZO[nome] ?? [0, 0, 0]
     if (opaco && !(nome in TARATURA)) m.specularIntensity *= .85
     if (/thread/.test(nome)) defs.FILO = ''
+    if (nome.startsWith('leaf')) defs.FOGLIA = ''
     if (vetro) defs.VETRO = ''
     const cuci = uni.cuci[nome === 'lining' ? 1 : 0]; if (CUCITI.test(nome)) defs.CUCITO = ''
     defs.PASSI = this.passi
