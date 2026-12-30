@@ -4,7 +4,7 @@
 
 ![I tre zaini, chiusi e aperti, con gli stessi oggetti dentro](docs/tre-modelli.jpg)
 
-**Video, 77 secondi con musica:**
+**Video, 1 minuto e 49 con musica:**
 
 [![Guarda il video](docs/video.jpg)](https://alepom.github.io/orva/orva.mp4)
 
@@ -48,7 +48,8 @@ npm run dev
 | `strumenti/ottimizza.mjs` | Comprime i modelli esportati da Blender |
 | `src/motore.ts` | Riempimento: cerca una disposizione valida e calcola che cosa ostacola che cosa. Solo numeri, nessuna scena |
 | `src/passaggi.ts` | Spazio libero fra gli oggetti e percorsi della camera |
-| `src/resa.ts`, `materiali.ts`, `luce.ts` | Luci, ombre e materiali. A scena ferma l'immagine si affina accumulando fotogrammi |
+| `src/resa.ts`, `materiali.ts`, `luce.ts` | Luci, ombre e materiali. A scena ferma l'immagine si affina accumulando fotogrammi, con la luce che rimbalza fra le superfici e la messa a fuoco automatica |
+| `src/dettagli.ts` | Dettagli delle superfici: stoffa che si arriccia lungo le cuciture, polvere, graffi e spigoli consumati |
 | `src/visita.ts`, `racconto.ts`, `trascina.ts` | Visita interna, recupero animato, trascinamento |
 | `src/confronto.ts`, `link.ts`, `cesta.ts` | Confronto fra modelli, link condivisibile, carrello |
 | `src/lingua.ts` | Italiano e inglese. I testi fissi sono in `index.html`, gli altri nel codice, uno accanto all'altro |
@@ -63,7 +64,7 @@ blender -b --factory-startup --python generatore/trame.py
 blender -b --factory-startup --python generatore/orva.py -- --modello 28 --viste r01 --uscita rendering
 ```
 
-`generatore/esporta.py` produce i file per l'app; `strumenti/ottimizza.mjs` li comprime.
+`generatore/esporta.py` produce i file per l'app; `strumenti/ottimizza.mjs` li comprime e `strumenti/trame-web.py` converte le trame.
 
 ### Prove
 

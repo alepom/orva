@@ -18,17 +18,22 @@ export const USO: Record<string, Uso> = {
 /** Dichiarazioni comuni a tutti i materiali. */
 export const TESTA = `precision highp sampler3D;
 uniform sampler3D tRumore; uniform sampler2D tSegni, tPrima; uniform vec4 uUso, uUso2; uniform vec4 uBordo; uniform float uGI; uniform mat4 uPM; uniform vec2 uScarto;
-varying vec3 vLoc; varying vec2 vMm; 
+varying vec3 vLoc, vMondo; varying vec2 vMm; uniform vec4 uTaglio;
 #ifdef CUCITO
 varying vec3 vRip; uniform sampler3D tCuci; uniform vec3 uCuciMin, uCuciK;
 #endif
 float segno = 0., logoro = 0.;
 vec3 rilievo( vec3 p, vec3 n, float h ) { vec3 sx = dFdx( p ), sy = dFdy( p ), a = cross( sy, n ), b = cross( n, sx ); float k = dot( sx, a ); return normalize( abs( k ) * n - sign( k ) * ( dFdx( h ) * a + dFdy( h ) * b ) ); }
 float dado( vec2 p, float k ) { return fract( fract( 52.9829189 * fract( dot( p, vec2( .06711056, .00583715 ) ) ) ) + k ); }
+#if defined( GI ) && ! defined( VELO )
+#define gi uGI
 /** Cerca lungo un raggio, nell'immagine già accumulata, la superficie che lo ferma: rgb = luce che manda, a = 1 se c'è. La profondità è nel canale alfa. */
 vec4 incontra( vec3 P, vec3 D, float lungo, float u ) {
   float t0 = 0.; for ( int i = 0; i < PASSI; i ++ ) { float f = ( float( i ) + u ) / float( PASSI ), t = lungo * f * f + .0006; vec3 p = P + D * t; if ( p.z > - .006 ) break; vec4 k = uPM * vec4( p.xy + uScarto, p.z, 1. ); vec2 q = k.xy / k.w * .5 + .5; if ( q.x < 0. || q.y < 0. || q.x > 1. || q.y > 1. ) break;
-    vec4 c = textureLod( tPrima, q, 0. ); float dz = - p.z - c.a; if ( c.a != 1. && dz > .0005 && dz < .014 + ( t - t0 ) * 1.4 ) return vec4( min( c.rgb, vec3( 6. ) ), 1. ); t0 = t; } return vec4( 0. ); }`
+    vec4 c = textureLod( tPrima, q, 0. ); float dz = - p.z - c.a; if ( c.a != 1. && dz > .0005 && dz < .014 + ( t - t0 ) * 1.4 ) return vec4( min( c.rgb, vec3( 6. ) ), 1. ); t0 = t; } return vec4( 0. ); }
+#else
+#define gi 0.
+#endif`
 /** Usura, polvere, impronte e cuciture: si applica dopo la normale e prima della luce. */
 export const SUPERFICIE = `{ vec3 n0 = nonPerturbedNormal, P = - vViewPosition, px = dFdx( P ), py = dFdy( P ); float curva = ( dot( dFdx( n0 ), px ) + dot( dFdy( n0 ), py ) ) / max( dot( px, px ) + dot( py, py ), 1e-14 );
   vec4 g1 = texture( tRumore, vLoc / 900. ), g2 = texture( tRumore, vLoc.yzx / 190. ), g3 = texture( tRumore, vLoc.zxy / 41. ); 
@@ -65,6 +70,7 @@ export const VERNICE = `
 #endif`
 /** Luce rimbalzata e riflessi fra le superfici, un raggio per tipo a fotogramma: la media dei fotogrammi li rende esatti. */
 export const RIMBALZI = `
+#if defined( GI ) && ! defined( VELO )
 #ifdef ENVMAP_TYPE_PMREM
   #define CIELO( d, r ) ( textureLod( envMap, envMapRotation * transformDirectionByInverseViewMatrix( d, viewMatrix ), roughnessToMip( r ) ).rgb * envMapIntensity )
 #else
@@ -83,7 +89,8 @@ if ( uGI > .5 ) { vec3 P = - vViewPosition + nonPerturbedNormal * ( .0007 + .000
   #ifdef USE_CLEARCOAT
     clearcoatRadiance = h.rgb;
   #endif
-  } else if ( giu && uOpaco > .5 ) radiance += CIELO( D, ru ) * mix( .35, 1., smoothstep( 0., .2, quota ) ); } }`
+  } else if ( giu && uOpaco > .5 ) radiance += CIELO( D, ru ) * mix( .35, 1., smoothstep( 0., .2, quota ) ); } }
+#endif`
 
 /** Dove passano le cuciture: per ogni cubetto di 4 mm attorno a un punto, la strada verso la cucitura più vicina (rgb, ±12 mm) e quanto conta (a). Coordinate in mm dello zaino chiuso. */
 export interface Campo { t: T.Data3DTexture; min: T.Vector3; k: T.Vector3 }

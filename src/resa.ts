@@ -65,11 +65,19 @@ export class Resa {
     if (lp) c.position.copy(lp); const da = this.acc[this.giro], a = this.acc[1 - this.giro], m = this.media.material as T.ShaderMaterial; m.uniforms.tA.value = da.texture; m.uniforms.tB.value = this.vivo.texture; m.uniforms.k.value = 1 / (i + 1); r.setRenderTarget(a); this.media.render(r); this.giro = 1 - this.giro
     this.mostra(this.fermo!.texture, a.texture, T.MathUtils.smoothstep(i, 4, 28)); this.n++; return true
   }
+  /** Ricomincia ad affinare partendo dall'immagine finita, che resta sotto finché quella nuova non è pulita. */
+  riprendi() { if (this.n < 2 || !this.fermo) return; this.copia(this.acc[this.giro].texture); this.n = 1 }
   private turno = 0; private dopo = false   // mentre qualcosa si muove si aggiorna un'ombra per fotogramma: il sole ogni due, le altre a turno
   private fermo?: T.WebGLRenderTarget
   private punto = new Uint16Array(4)
-  private autofuoco() { const { width: w, height: h } = this.fermo!; let d = 1e9; for (const [x, y] of [[0, 0], [-.05, 0], [.05, 0], [0, -.06], [0, .06]]) { this.r.readRenderTargetPixels(this.fermo!, Math.round(w * (.5 + x)), Math.round(h * (.5 + y)), 1, 1, this.punto); const a = T.DataUtils.fromHalfFloat(this.punto[3]); if (a > .05 && a !== 1) d = Math.min(d, a) } if (d < 1e9) this.fuoco = d }
-  private copia() { this.fermo!.setSize(this.vivo.width, this.vivo.height); const m = this.media.material as T.ShaderMaterial; m.uniforms.tA.value = m.uniforms.tB.value = this.vivo.texture; m.uniforms.k.value = 1; this.r.setRenderTarget(this.fermo!); this.media.render(this.r) }
+  private autofuoco() {
+    const { width: w, height: h } = this.fermo!, { c } = this, v = new T.Vector3(); c.updateMatrixWorld()
+    const legge = (x: number, y: number) => { this.r.readRenderTargetPixels(this.fermo!, Math.round(w * (.5 + x)), Math.round(h * (.5 + y)), 1, 1, this.punto); const a = T.DataUtils.fromHalfFloat(this.punto[3]); if (!(a > .05) || a === 1) return 1e9
+      const q = c.projectionMatrixInverse.elements; v.set(2 * x * q[0] * a, 2 * y * q[5] * a, -a).applyMatrix4(c.matrixWorld); return v.distanceTo(this.centro) < this.raggio * 1.1 ? a : 1e9 }   // il muro dietro lo zaino non conta
+    for (const r of [.05, .14, .25]) { let d = 1e9; for (const [x, y] of [[0, 0], [-r, 0], [r, 0], [0, -r], [0, r]]) d = Math.min(d, legge(x, y)); if (d < 1e9) { this.fuoco = d; return } }
+    this.fuoco = Math.max(.05, -v.copy(this.centro).applyMatrix4(c.matrixWorldInverse).z)
+  }
+  private copia(da = this.vivo.texture) { this.fermo!.setSize(this.vivo.width, this.vivo.height); const m = this.media.material as T.ShaderMaterial; m.uniforms.tA.value = m.uniforms.tB.value = da; m.uniforms.k.value = 1; this.r.setRenderTarget(this.fermo!); this.media.render(this.r) }
   /** Fotogrammi consegnati e non ancora finiti: oltre due si aspetta, altrimenti la coda si riempie e l'immagine si blocca a scatti. */
   private coda: { s: WebGLSync; t: number }[] = []
   get libera() { const g = this.r.getContext() as WebGL2RenderingContext, ora = performance.now(); while (this.coda.length && (g.clientWaitSync(this.coda[0].s, 0, 0) !== g.TIMEOUT_EXPIRED || ora - this.coda[0].t > 400)) g.deleteSync(this.coda.shift()!.s); return this.coda.length < 2 }

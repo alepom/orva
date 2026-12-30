@@ -3,7 +3,7 @@ import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js'
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js'
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js'
 import type { Carico } from './carico'
-import { ombraVelata, uni, type Materiali } from './materiali'
+import { ombraVelata, ombraTaglio, TAGLIABILE, uni, type Materiali } from './materiali'
 import { tr, voce } from './lingua'
 import type { Motore, Posa, Terna } from './motore'
 export type Veste = 'normale' | 'raggi' | 'esploso'
@@ -14,7 +14,7 @@ function strato(p: Posa, piano: number): Terna { switch (p.zone) { case 'noteboo
 /** Raggi X, vista esplosa, contorni dell'oggetto scelto e dei suoi ostacoli. */
 export class Ispezione {
   veste: Veste = 'normale'; velo = 0; esploso = 0; scelto = ''
-  private ossa: { o: T.Object3D; z: number }[] = []; private segni: LineSegments2[] = []; private dep = ombraVelata(); private pelle: T.Mesh[] = []
+  private ossa: { o: T.Object3D; z: number }[] = []; private segni: LineSegments2[] = []; private dep = ombraVelata(); private tagliata = ombraTaglio(); private taglio = false; private pelle: T.Mesh[] = []
   constructor(radici: T.Object3D[], private c: Carico, private mat: Materiali, private m: Motore) {
     for (const r of radici) { const h = r.getObjectByName('hinge'); if (h) this.ossa.push({ o: h, z: h.position.z }); r.traverse(o => { if ((o as T.Mesh).isMesh && !/^cosa_/.test(o.parent?.name ?? '') && !(o as unknown as { isLineSegments2?: boolean }).isLineSegments2) this.pelle.push(o as T.Mesh) }) }
     c.scarto = p => this.esploso ? strato(p, this.piani.get(p.uid) ?? 0).map(k => k * T.MathUtils.smootherstep(this.esploso, 0, 1)) as Terna : null
@@ -29,11 +29,16 @@ export class Ispezione {
   private stendi() { const k = T.MathUtils.smootherstep(this.esploso, 0, 1); for (const { o, z } of this.ossa) o.position.z = z + this.coperchio * k; this.c.cinghie.sposta((this.coperchio - .115) * k); this.c.rifai() }
   /** Porta velo ed esplosione verso la veste chiesta; vero finché qualcosa cambia. L'esploso si apre solo a zaino chiuso. */
   passo(dt: number, chiuso: boolean, subito: boolean) {
-    const v = this.veste === 'raggi' ? 1 : 0, e = this.veste === 'esploso' && chiuso ? 1 : 0; if (this.velo === v && this.esploso === e) return false
+    const v = this.veste === 'raggi' && (this.velo > 0 || this.pronto()) ? 1 : 0, e = this.veste === 'esploso' && chiuso ? 1 : 0; if (this.velo === v && this.esploso === e) return false
     const verso = (a: number, b: number, d: number) => subito ? b : a < b ? Math.min(b, a + dt / d) : Math.max(b, a - dt / d); this.velo = verso(this.velo, v, .7); const e0 = this.esploso; this.esploso = verso(e0, e, 1.6)
-    uni.velo.value = T.MathUtils.smoothstep(this.velo, 0, 1); this.mat.velo(this.velo > 0); for (const q of this.pelle) q.customDepthMaterial = this.velo > 0 ? this.dep : q.userData.ombra
+    uni.velo.value = T.MathUtils.smoothstep(this.velo, 0, 1); this.mat.velo(this.velo > 0); this.ombre()
     if (e0 !== this.esploso) this.stendi(); return true
   }
+  /** Gli shader della trasparenza sono pronti? Finché non lo sono lo zaino resta pieno, senza bloccare la scena. */
+  pronto = () => true
+  private ombre() { for (const q of this.pelle) q.customDepthMaterial = this.velo > 0 ? this.dep : q.userData.ombra ?? (this.taglio && TAGLIABILE(q.material as T.Material) ? this.tagliata : undefined) }
+  /** In sezione anche l'ombra è quella dello zaino tagliato. */
+  sezione(si: boolean) { this.taglio = si; this.ombre() }
   /** Contorna l'oggetto scelto e, in rosso, ciò che va tolto prima; `solo`: soltanto ciò che va tolto. */
   segna(uid: string, pose: Posa[], solo = false) {
     for (const l of this.segni) { l.removeFromParent(); l.geometry.dispose(); l.material.dispose() } this.segni = []; const p = pose.find(q => q.uid === uid); this.scelto = p ? uid : ''; if (!p) return
