@@ -1,6 +1,7 @@
 """ORVA 20, 28 e 35, generatore ripetibile per Blender. Quote in mm: X destra, Y alto, Z frontale; in Blender (X, -Z, Y)/1000.
 blender -b --factory-startup --python generatore/orva.py -- [--viste r01,fronte,fianco,dorso] [--modello 20|28|35] [--uscita cartella] [--campioni 64]"""
-import bpy, json, math, os, re, shutil, sys, time
+import bpy, json, math, os, re, shutil, sys, time, zlib
+import zlib
 import numpy as np, builtins, functools
 from pathlib import Path
 from mathutils import Vector, noise
@@ -209,15 +210,26 @@ def rettangolo(w, h, r, k=4):
     o = []
     for cx, cy, a in ((w/2-r, h/2-r, 0), (-w/2+r, h/2-r, 90), (-w/2+r, -h/2+r, 180), (w/2-r, -h/2+r, 270)): o += [(cx+r*math.cos(math.radians(a+t)), cy+r*math.sin(math.radians(a+t))) for t in np.linspace(0, 90, k)]
     return o
-def semina(nome, p, nrm, passo, dim, mat, padre, alterna=0., alza=0., seg=(3, 6), quanti=None, tondo_=.7):
-    """Ripete un piccolo ellissoide smussato lungo il percorso: punti di cucitura e denti."""
+CUCITURE = dict(e=[], i=[])   # posizione di ogni punto, fuori e dentro: l'app ci arriccia la stoffa
+def semina(nome, p, nrm, passo, dim, mat, padre, alterna=0., alza=0., seg=(3, 6), quanti=None, tondo_=.7, testa=None):
+    """Ripete un pezzetto lungo il percorso: punti di filo che affondano nella stoffa, oppure denti. testa: verso in cui guarda la testa del dente stampato ('alterna' = uno sì e uno no)."""
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; t = np.arange(passo/2, s[-1], passo) if quanti is None else np.linspace(s[-1]/quanti/2, s[-1]*(1-.5/quanti), quanti); g = lambda a: np.stack([np.interp(t, s, a[:, k]) for k in range(3)], 1)
-    nrm = np.broadcast_to(np.asarray(nrm, float), np.shape(p)); q, N = g(p), norma(g(nrm)); T = norma(np.gradient(q, axis=0)); L = norma(np.cross(T, N)); N = np.cross(L, T)
-    a, b = seg; u = [(0, 0, 1)]+[(math.sin(i*math.pi/(a+1))*math.cos(j*2*math.pi/b), math.sin(i*math.pi/(a+1))*math.sin(j*2*math.pi/b), math.cos(i*math.pi/(a+1))) for i in range(1, a+1) for j in range(b)]+[(0, 0, -1)]
-    u = np.array(u); u = np.sign(u)*np.abs(u)**tondo_; fa = [(0, 1+j, 1+(j+1) % b) for j in range(b)]+[(1+i*b+j, 1+(i+1)*b+j, 1+(i+1)*b+(j+1) % b, 1+i*b+(j+1) % b) for i in range(a-1) for j in range(b)]+[(len(u)-1, 1+(a-1)*b+(j+1) % b, 1+(a-1)*b+j) for j in range(b)]
-    lato = np.where(np.arange(len(q)) % 2, 1, -1)*alterna; c = q+L*lato[:, None]+N*alza
-    v = c[:, None]+T[:, None]*u[None, :, 2:]*dim[0]/2+L[:, None]*u[None, :, :1]*dim[1]/2+N[:, None]*u[None, :, 1:2]*dim[2]/2
-    return oggetto(nome, v.reshape(-1, 3), [tuple(i+k*len(u) for i in x) for k in range(len(q)) for x in fa], mat, padre)
+    nrm = np.broadcast_to(np.asarray(nrm, float), np.shape(p)); q, N = g(p), norma(g(nrm)); T = norma(np.gradient(q, axis=0)); L = norma(np.cross(T, N)); N = np.cross(L, T); K = len(q); filo = mat.name.split('.')[0].startswith('thread'); uv = None
+    lato = np.where(np.arange(K) % 2, 1, -1)*float(alterna); c = q+L*lato[:, None]+N*alza; caso = np.random.default_rng(zlib.crc32(nome.encode())); a, b = seg
+    if testa is not None:   # dente stampato: base larga sul nastro, collo stretto, testa tonda che entra fra i due di fronte
+        m = np.array([(1, -1), (1, -.38), (.62, -.08), (.70, .18), (1.02, .42), (.86, .80), (.40, 1.)]); m = np.vstack([m, m[::-1]*[-1, 1]]); b = len(m); strati = [(-1, 1.), (.35, 1.), (.82, .90), (1., .66)]; a = len(strati)
+        u = np.array([(0, .1, -1)]+[(x*k, .1+(y-.1)*k, h) for h, k in strati for x, y in m]+[(0, .1, 1)]); verso = -np.sign(lato) if isinstance(testa, str) else np.sign((L*g(np.broadcast_to(np.asarray(testa, float), np.shape(p)))).sum(1))
+        v = c[:, None]+T[:, None]*u[None, :, :1]*dim[0]/2+L[:, None]*(u[None, :, 1:2]*verso[:, None, None])*dim[1]/2+N[:, None]*u[None, :, 2:]*dim[2]/2
+    else:
+        if filo: a, b, tondo_ = 4, 6, .92
+        u = np.array([(0, 0, 1)]+[(math.sin(i*math.pi/(a+1))*math.cos(j*2*math.pi/b), math.sin(i*math.pi/(a+1))*math.sin(j*2*math.pi/b), math.cos(i*math.pi/(a+1))) for i in range(1, a+1) for j in range(b)]+[(0, 0, -1)]); an = np.array([0]+[j*8.8/b for i in range(a) for j in range(b)]+[0]); u = np.sign(u)*np.abs(u)**tondo_; Lv = np.broadcast_to(L[:, None], (K, len(u), 3)); Tv = np.broadcast_to(T[:, None], Lv.shape); su = 0.
+        if filo:   # il filo si tende al centro e sparisce nel foro ai capi; ogni punto è un poco diverso dagli altri
+            dim = (dim[0]*1.20, dim[1]*1.10, dim[2]*1.05); su = -(.14+.30*np.abs(u[:, 2])**3.2)[None, :, None]; gi = np.radians(caso.normal(5, 2.2, K))[:, None, None]; Lv, Tv = Lv*np.cos(gi)-Tv*np.sin(gi), Tv*np.cos(gi)+Lv*np.sin(gi); Tv = Tv*caso.normal(1, .035, K)[:, None, None]; c = c+L*caso.normal(0, .05, K)[:, None]
+            uv = np.tile(np.c_[u[:, 2]*dim[0]/2, an], (K, 1)); uv[:, 0] += np.repeat(caso.uniform(0, .5, K), len(u))
+            if nome != 'tmp': CUCITURE['i' if mat.name.split('.')[0] == 'thread_int' else 'e'].append(np.round(q*10).astype(int).ravel().tolist())
+        v = c[:, None]+Tv*u[None, :, 2:]*dim[0]/2+Lv*u[None, :, :1]*dim[1]/2+N[:, None]*(u[None, :, 1:2]*dim[2]/2+su)
+    fa = [(0, 1+j, 1+(j+1) % b) for j in range(b)]+[(1+i*b+j, 1+(i+1)*b+j, 1+(i+1)*b+(j+1) % b, 1+i*b+(j+1) % b) for i in range(a-1) for j in range(b)]+[(len(u)-1, 1+(a-1)*b+(j+1) % b, 1+(a-1)*b+j) for j in range(b)]
+    return oggetto(nome, v.reshape(-1, 3), [tuple(i+k*len(u) for i in x) for k in range(K) for x in fa], mat, padre, uv)
 def raggio(B, o, d):
     h = B.ray_cast(Vector(o), Vector(d)); return (np.array(h[0]), np.array(h[1])*(1 if h[1].dot(Vector(d)) < 0 else -1)) if h[0] else None
 def sul_fronte(B, xy):
@@ -241,7 +253,7 @@ def cursore(nome, p, t, n, discesa, nd, M, padre):
 def zip_diagonale(B, M, padre):
     q = ZA+(ZB-ZA)*np.linspace(0, 1, 90)[:, None]; p, n = sul_fronte(B['f'], q); p, n = ammorbidisci(p, 6), norma(ammorbidisci(n, 12))
     tubo('diag_tape', p+n*.6, n, rettangolo(11, 1.0, .4, 2), M['nastro'], padre)
-    semina('diag_teeth', p+n*1.5, n, 1.5, (1.22, 4.3, 1.9), M['denti'], padre, alterna=.85, seg=(5, 8), tondo_=.4)
+    semina('diag_teeth', p+n*1.5, n, 1.5, (1.72, 4.1, 1.9), M['denti'], padre, alterna=.95, testa='alterna')
     L = norma(np.cross(norma(np.gradient(p, axis=0)), n))
     for i, s in enumerate((1, -1)):
         lab = p+L*s*7.4; fine = np.interp(np.arange(90), [0, 5, 84, 89], [.35, 1, 1, .35]); tubo(f'diag_lip{i}', lab-L*(s*3.2*(1-fine))[:, None]+n*.9, n, [(u, max(w, -.3)) for u, w in tondo(2.4, 12, 1.5)], M['guscio'], padre, scala=np.c_[fine, fine])
@@ -275,7 +287,7 @@ def sul_fianco(B, j, z, e=0.):
 def zip_principale(B, M, corpo, coperchio):
     i = tratto(34, YP, 0); g = lambda e, l: PZ+NZ*e+LZ*l
     tubo('zip_tape_body', g(-.9, -3.1)[i], NZ[i], rettangolo(7.4, 1, .4, 2), M['nastro'], corpo); tubo('zip_tape_lid', g(-.9, 3.1)[i], NZ[i], rettangolo(7.4, 1, .4, 2), M['nastro'], coperchio)
-    semina('zipBody', g(.2, -1.2)[i], NZ[i], 3.4, (1.45, 4.6, 2.3), M['denti'], corpo, seg=(5, 8), tondo_=.4); semina('zipLid', g(.2, 1.2)[i][1:], NZ[i][1:], 3.4, (1.45, 4.6, 2.3), M['denti'], coperchio, seg=(5, 8), tondo_=.4)
+    semina('zipBody', g(.2, -1.2)[i], NZ[i], 3.4, (1.95, 4.8, 2.3), M['denti'], corpo, testa=LZ[i]); semina('zipLid', g(.2, 1.2)[i][1:], NZ[i][1:], 3.4, (1.95, 4.8, 2.3), M['denti'], coperchio, testa=-LZ[i][1:])
     n3 = np.c_[NR, np.zeros(NC)]
     tubo('piping_body', np.c_[PR+NR*.2, np.full(NC, ZC-ZR-1.6)], n3, tondo(2.1, 10), M['guscio'], corpo, chiuso=True); tubo('piping_lid', np.c_[PR-NR*(RAS0-.2)[:, None], np.full(NC, ZC+ZR+1.6)], n3, tondo(2.1, 10), M['guscio'], coperchio, chiuso=True)
     for nome, z, pad in (('stitch_body', ZC-13, corpo), ('stitch_lid', ZC+13, coperchio)):

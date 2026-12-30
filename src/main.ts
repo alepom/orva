@@ -3,7 +3,8 @@ import type { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { ErroreRete, Glb, Hdr } from './scarica'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
-import { Materiali, ombraRete, uni, type Dati, type Trame } from './materiali'
+import { Materiali, cuciture, ombraRete, uni, type Dati, type Trame } from './materiali'
+import { campoCuciture, segnaRiposo, type Campo } from './dettagli'
 import { Stanza } from './luce'
 import { Resa } from './resa'
 import { Carico } from './carico'
@@ -44,7 +45,8 @@ type Vista = [T.Vector3, T.Vector3, number]
 interface Caso { id: string; placed: { item: string }[]; rejected?: (string | { item: string })[] }
 const DATI: Record<Taglia, { zaino: Zaino; casi: Caso[] }> = { 20: { zaino: dati20 as unknown as Zaino, casi: casi20.cases }, 28: { zaino: dati28 as unknown as Zaino, casi: casi28.cases as unknown as Caso[] }, 35: { zaino: dati35 as unknown as Zaino, casi: casi35.cases } }
 /** Uno zaino caricato, con tutto ciò che dipende dal suo modello. */
-interface Banco { id: Taglia; g: T.Group; zaino: T.Object3D; parti: T.Object3D; moti: { mix: T.AnimationMixer; az: T.AnimationAction[] }[]; motore: Motore; cose: Carico; esame: Ispezione; diagnosi: Diagnosi; V: Record<string, Vista> | null; quadro: [T.Vector3, number, T.Vector3, number] }
+interface Filo { e: number[][]; i: number[][] }
+interface Banco { id: Taglia; g: T.Group; zaino: T.Object3D; parti: T.Object3D; moti: { mix: T.AnimationMixer; az: T.AnimationAction[] }[]; motore: Motore; cose: Carico; esame: Ispezione; diagnosi: Diagnosi; V: Record<string, Vista> | null; quadro: [T.Vector3, number, T.Vector3, number]; cuci: Campo[] }
 
 async function avvia() {
   const m = new T.LoadingManager(); m.onProgress = (_, a, b) => { $('barra').style.width = `${a / b * 100}%` }
@@ -57,11 +59,12 @@ async function avvia() {
   // i file partono subito; la grafica si accende dopo il primo disegno della pagina, che altrimenti resterebbe bianca
   const file = Promise.all([gl.loadAsync(via0(mod0) + 'zaino.glb'), gl.loadAsync(via0(mod0) + 'parti.glb'), gl.loadAsync(M + 'studio.glb'), hdrl.loadAsync(M + 'ambiente-mattino.hdr'), ...['zaino', 'parti', 'oggetti', 'studio'].map(k => json<Record<string, Dati>>(`${M}${k}.json`)), json<Trame>(M + 'trame.json'), new T.ImageLoader(m).loadAsync(M + 'lut.png').catch(() => { throw new ErroreRete('lut.png') })] as const) as unknown as Promise<[Awaited<ReturnType<GLTFLoader['loadAsync']>>, Awaited<ReturnType<GLTFLoader['loadAsync']>>, Awaited<ReturnType<GLTFLoader['loadAsync']>>, T.DataTexture, Record<string, Dati>, Record<string, Dati>, Record<string, Dati>, Record<string, Dati>, Trame, HTMLImageElement]>; file.catch(() => {}); await new Promise(k => { requestAnimationFrame(() => setTimeout(k)); setTimeout(k, 300) })
   const r = new T.WebGLRenderer({ canvas: tela, antialias: false, powerPreference: 'high-performance' }); r.toneMapping = T.NoToneMapping; r.outputColorSpace = T.LinearSRGBColorSpace; r.info.autoReset = false; r.localClippingEnabled = true
+  const punti0 = json<Filo>(via0(mod0) + 'cuciture.json'); punti0.catch(() => {})
   const [zaino0, parti0, studio, hdr, dz, dp, dogg, ds, trame, lutImg] = await file
   const s = new T.Scene(), c = new T.PerspectiveCamera(19.2, 1.5, .05, 12)
 
   // materiali e ombre
-  const mat = new Materiali({ ...ds, ...dogg, ...dp, ...dz }, trame, Math.min(8, r.capabilities.getMaxAnisotropy()), new T.TextureLoader(m)), ombra = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: T.DoubleSide }); ombra.shadowSide = T.DoubleSide
+  const mat = new Materiali({ ...ds, ...dogg, ...dp, ...dz }, trame, Math.min(8, r.capabilities.getMaxAnisotropy()), new T.TextureLoader(m), matchMedia('(pointer: coarse)').matches ? '10' : '18'), ombra = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: T.DoubleSide }); ombra.shadowSide = T.DoubleSide
   const vesti = (g: T.Object3D) => g.traverse(o => { const q = o as T.Mesh; if (!q.isMesh) return; q.receiveShadow = true; q.castShadow = !/^thread/.test((q.material as T.Material).name); q.frustumCulled = !q.morphTargetInfluences; q.material = mat.prendi((q.material as T.Material).name) })
   const rete = (g: T.Object3D) => g.traverse(o => { const q = o as T.Mesh; if (!q.isMesh) return; if (/organizer_ombra/.test(q.name)) { q.material = ombra; q.receiveShadow = false; q.renderOrder = -1; q.userData.ombra = q.customDepthMaterial = ombraRete() } else if (/organizer_mesh/.test(q.name)) q.castShadow = false }), nome = (o: T.Object3D) => o.name + (o.parent?.name ?? ''), sagome: T.Mesh[] = [], rovere: T.Object3D[] = [], limbo: T.Object3D[] = []
   studio.scene.traverse(o => { const q = o as T.Mesh; if (!q.isMesh) return; const n = nome(q); if (/finestra/.test(n) || (/ulivo/.test(n) && !/001/.test(n))) { q.material = ombra; q.castShadow = true; q.renderOrder = -1; sagome.push(q) } else { q.material = mat.prendi((q.material as T.Material).name); q.receiveShadow = true; q.castShadow = /ulivo/.test(n); if (q.castShadow) sagome.push(q); (/limbo/.test(n) ? limbo : rovere).push(q) } })
@@ -93,11 +96,11 @@ async function avvia() {
   let tempo = 0, meta = 0, tocca = true
   const muovi = (moti: Banco['moti'], t: number) => { const x = t < 0 ? PORTA0 - t : t; for (const q of moti) { for (const k of q.az) { k.paused = true; k.enabled = true; k.time = Math.min(x, k.getClip().duration) } q.mix.update(0) } }
   type File = Awaited<ReturnType<GLTFLoader['loadAsync']>>
-  const monta = (id: Taglia, z: File, p: File): Banco => {
+  const monta = (id: Taglia, z: File, p: File, cu: Filo): Banco => {
     vesti(z.scene); vesti(p.scene); rete(p.scene); const g = new T.Group(), moti = [moto(z.scene, z.animations), moto(p.scene, p.animations)]; g.add(z.scene, p.scene); muovi(moti, 0); g.updateMatrixWorld(true)
-    const motore = motori[id], cose = new Carico(p.scene, gl, mat, motore); cose.attende = () => tempo !== meta; return { id, g, zaino: z.scene, parti: p.scene, moti, motore, cose, esame: new Ispezione([z.scene, p.scene], cose, mat, motore), diagnosi: new Diagnosi(cose, motore), V: null, quadro: [B(0, .02, .24), .46, B(.02, -.12, .10), .52] }
+    const motore = motori[id], cose = new Carico(p.scene, gl, mat, motore); segnaRiposo(g, cose.quoteMondo('body')); cose.attende = () => tempo !== meta; return { id, g, zaino: z.scene, parti: p.scene, moti, motore, cose, esame: new Ispezione([z.scene, p.scene], cose, mat, motore), diagnosi: new Diagnosi(cose, motore), V: null, quadro: [B(0, .02, .24), .46, B(.02, -.12, .10), .52], cuci: [campoCuciture(cu.e), campoCuciture(cu.i)] }
   }
-  const banchi = new Map<Taglia, Promise<Banco>>(), carica = (id: Taglia) => { let q = banchi.get(id); if (!q) { q = Promise.all([gl.loadAsync(via0(id) + 'zaino.glb'), gl.loadAsync(via0(id) + 'parti.glb')]).then(([z, p]) => monta(id, z, p)); q.catch(() => banchi.delete(id)); banchi.set(id, q) } return q }
+  const banchi = new Map<Taglia, Promise<Banco>>(), carica = (id: Taglia) => { let q = banchi.get(id); if (!q) { q = Promise.all([gl.loadAsync(via0(id) + 'zaino.glb'), gl.loadAsync(via0(id) + 'parti.glb'), json<Filo>(via0(id) + 'cuciture.json')]).then(([z, p, cu]) => monta(id, z, p, cu)); q.catch(() => banchi.delete(id)); banchi.set(id, q) } return q }
   /** Sul telefono si tiene in memoria un solo zaino. */
   const libera = (b: Banco) => { if (!mobile) return; banchi.delete(b.id); b.g.traverse(o => { const q = o as T.Mesh; if (q.isMesh && !/^cosa_/.test(o.parent?.name ?? '')) q.geometry.dispose() }) }
   let ora!: Banco, motore!: Motore, cose!: Carico, esame!: Ispezione, diagnosi!: Diagnosi, V!: Record<string, Vista>
@@ -143,8 +146,9 @@ async function avvia() {
     torna: () => { const q = prima1!; prima1 = null; const d = new T.Vector3(0, 0, -1).applyQuaternion(c.quaternion); oc.target.copy(c.position).addScaledVector(d, .7); oc.enabled = true; meta = q.meta; vista = q.vista; ambienta(); zoomma(); if (fermo) poni(meta); vola(q.v, 1.8, q.posto) },
     sezione: si => { if (si && !taglia) lama = PIENO; taglia = si; if (!si) { lama = PIENO; mat.taglio(null); cose.rifai() } tocca = true }, recupera: uid => recupera(uid), toccato: f => { tocca = true; if (f) resa.riparti(true) } })
   const aria = new Aria(resa.sole, mobile ? 9 : 16, mobile ? 220 : 420); s.add(aria.g)
+  const LENTE = .0021   // raggio del diaframma in rapporto alla distanza: lo zaino resta nitido, il fondo si ammorbidisce appena
   /** Luce, sfondo, ombre e lente seguono quanto si è dentro. */
-  const ambienta = () => { const k = visita.dentro, vic = visita.guida; uni.dentro.value = k; resa.esposizione = 2 ** (LUCI[luceOra].espo + .68 * k); resa.vicino(vic); const n = vic ? .003 : .05; if (c.near !== n) { c.near = n; c.updateProjectionMatrix() } const f = k > .55 ? stanze.get(luceOra)!.env : sfondo; if (s.background !== f) { s.background = f; s.backgroundBlurriness = .16 } resa.lente = k > .98 ? .0009 : 0 }
+  const ambienta = () => { const k = visita.dentro, vic = visita.guida; uni.dentro.value = k; resa.esposizione = 2 ** (LUCI[luceOra].espo + .68 * k); resa.vicino(vic); const n = vic ? .003 : .05; if (c.near !== n) { c.near = n; c.updateProjectionMatrix() } const f = k > .55 ? stanze.get(luceOra)!.env : sfondo; if (s.background !== f) { s.background = f; s.backgroundBlurriness = .16 } if (vic) resa.lente = k > .98 ? .0009 : 0 }
   resa.ritocca = () => aria.aggiorna(visita.guida ? visita.dentro * aria.piena : 0, resa.centro, resa.versoSole, tela.height)
 
   // carico
@@ -217,7 +221,7 @@ async function avvia() {
   const misura = () => { const w = palco.clientWidth, h = palco.clientHeight; if (!w || !h) return; resa.misura(w, h, Math.min(devicePixelRatio, mobile ? 1.5 : 2)); zoomma(); tocca = true }
   /* cambio di modello */
   const intesta = () => { punti = nuoviPunti(); const p = fogli.prodotto(ora.id)!; $('modello-nome').textContent = p.nome; $('prezzo').textContent = euro(p.prezzo); document.title = `${p.nome} · ${tr('cosa ci sta dentro', 'what fits inside')}`; tela.setAttribute('aria-label', tela.getAttribute('aria-label')!.replace(/ORVA \d+/, p.nome)) }
-  const prendi = (b: Banco) => { ora = b; ({ motore, cose, esame, diagnosi } = b); base.add(b.g); if (!b.V) { tempo = 0; b.V = viste(b.id) } V = b.V; intesta(); $('sportello').hidden = !ha('base'); for (const q of document.querySelectorAll<HTMLButtonElement>('[data-modello]')) q.setAttribute('aria-pressed', String(q.dataset.modello === b.id)) }
+  const prendi = (b: Banco) => { ora = b; ({ motore, cose, esame, diagnosi } = b); cuciture(b.cuci); base.add(b.g); if (!b.V) { tempo = 0; b.V = viste(b.id) } V = b.V; intesta(); $('sportello').hidden = !ha('base'); for (const q of document.querySelectorAll<HTMLButtonElement>('[data-modello]')) q.setAttribute('aria-pressed', String(q.dataset.modello === b.id)) }
   /** Copia ferma di ciò che si vede, che sfuma mentre sotto arriva il nuovo zaino. */
   const dissolvi = () => { if (fermo || !avviato || !resa.libera) return; if (resa.n > 0) resa.n--; resa.fotogramma(false, false); const v = $<HTMLCanvasElement>('velo'); v.width = tela.width; v.height = tela.height; v.getContext('2d')!.drawImage(tela, 0, 0); v.hidden = false; v.getAnimations().forEach(a => a.cancel()); v.animate([{ opacity: 1 }, { opacity: 1, offset: .25 }, { opacity: 0 }], { duration: 750, easing: 'ease-in-out' }).onfinish = () => { v.hidden = true; v.width = 1 } }
   let cambio = 0, avviato = false
@@ -242,7 +246,7 @@ async function avvia() {
   addEventListener('hashchange', () => { if (!eLink(location.hash)) return; const l = leggi(location.hash, catalogo, motori, `link${++serie}`); nuovi(l.propri); void daUnLink(l) })
   fogli.usa({ ora: () => ora.id, colore: () => coloreOra, nomeColore: nomeTinta, motori, lista: tutti, gia: t => { const q = t === ora.id ? { pose, fuori } : casoOra ? leggiCaso(casoOra, t) : null; return q && { pose: q.pose, esclusi: q.fuori.map(f => ({ ...f, motivo: 'spazio' as const })) } }, nomi, vedi: t => { if (t !== ora.id) void cambia(t, { ricorda: true }) }, link: () => scrivi({ modello: ora.id, colore: coloreOra, luce: luceOra, pose, fuori }, motore), propri: () => tutti().some(p => motore.oggetto(p.item).shape === 'misura') })
 
-  const primo = monta(mod0, zaino0, parti0); banchi.set(mod0, Promise.resolve(primo)); prendi(primo); await illumina((daLink?.luce ?? 'mattino') as Luce); tinta((daLink?.colore ?? 'salvia') as keyof typeof T4); if (daLink) await daUnLink(daLink); else await caso('', false); await mat.pronte(); new ResizeObserver(misura).observe(palco); misura(); poni(meta); vai('prodotto', 0); oc.update(); await r.compileAsync(s, c); $('carica').classList.add('via'); avviato = true; for (const e of document.querySelectorAll('[inert]')) e.removeAttribute('inert')
+  const primo = monta(mod0, zaino0, parti0, await punti0); banchi.set(mod0, Promise.resolve(primo)); prendi(primo); await illumina((daLink?.luce ?? 'mattino') as Luce); tinta((daLink?.colore ?? 'salvia') as keyof typeof T4); if (daLink) await daUnLink(daLink); else await caso('', false); await mat.pronte(); new ResizeObserver(misura).observe(palco); misura(); poni(meta); vai('prodotto', 0); oc.update(); await r.compileAsync(s, c); $('carica').classList.add('via'); avviato = true; for (const e of document.querySelectorAll('[inert]')) e.removeAttribute('inert')
 
   $('entra').onclick = () => visita.entra()
   /** Cambia lingua sul posto: la scena e gli oggetti restano dove sono, si riscrivono solo i testi. */
@@ -250,7 +254,7 @@ async function avvia() {
     const c = !$('avviso').hidden, r = racconto.attivo; parla(lingua() === 'en' ? 'it' : 'en'); zitto(); avvisa(''); dopo = null; intesta(); $('colore-nome').textContent = nomeTinta(coloreOra); for (const b of $('colori').querySelectorAll('button')) b.setAttribute('aria-label', nomeTinta(b.dataset.tinta!)); fogli.conta(); aggiorna(); conta(); mostra(); bottone.textContent = scritta(aperto())
     if (c && esame.scelto) spiega(esame.scelto); else if (c && !r) esito()
   }
-  let prima = performance.now(), fps = 0, lento = 0, sospesa = false; const stato = $('stato'), tempi: number[] = []
+  let prima = performance.now(), fps = 0, lento = 0, sospesa = false; const stato = $('stato'), tempi: number[] = [], fermi: number[] = []
   const giro = (ora: number) => {
     const dt = Math.min(.05, (ora - prima) / 1000), reale = ora - prima; prima = ora; let forma = false
     if (esame.passo(dt, tempo === DISTESO, fermo)) { poni(tempo); forma = tocca = true }
@@ -259,9 +263,10 @@ async function avvia() {
     tira.suggerisci(visita.attiva ? '' : !pose.length ? (esame.veste === 'normale' ? tr(`Lo zaino è vuoto: scegli un esempio qui ${stretto.matches ? 'sotto' : 'a destra'}, o aggiungi gli oggetti.`, `The backpack is empty: pick an example ${stretto.matches ? 'below' : 'on the right'}, or add some items.`) : '') : !provato && aperto() && tempo === meta && esame.veste === 'normale' && !via && !racconto.attivo && !cose.inMoto ? tr('Trascina gli oggetti per spostarli.', 'Drag the items to move them.') : '')
     if (cose.passo(dt)) forma = tocca = true
     if (via) { via.t = Math.min(1, via.t + dt / via.d); const k = via.t * via.t * (3 - 2 * via.t), { a, b } = via; c.position.lerpVectors(a[0], b[0], k); oc.target.lerpVectors(a[1], b[1], k); c.fov = a[2] + (b[2] - a[2]) * k; c.updateProjectionMatrix(); const { da, al } = via; if (da.p.distanceTo(al.p) > 1e-6 || Math.abs(da.y - al.y) > 1e-6) { metti({ p: da.p.clone().lerp(al.p, k), y: da.y + (al.y - da.y) * k }); forma = true } tocca = true; asse = azimut(); if (via.t >= 1) via = null }
-    if (visita.attiva) { const g = visita.guida; if (visita.passo(dt) || g !== visita.guida) { tocca = true; ambienta() } else if (!tocca) { const f = visita.fuoco(); if (f) resa.fuoco = f } if (taglia && tempo === meta && !via && lama > TAGLIO) { lama = fermo ? TAGLIO : Math.max(TAGLIO, lama - dt * 130); mat.taglio(piano.setComponents(-1, 0, 0, lama / 1000).applyMatrix4(cose.quoteMondo('body'))); if (lama < 150) for (const q of cose.cose.values()) if (q.posa.zone === 'side_r') q.g.visible = false   // senza la sua tasca resterebbe sospeso
+    if (visita.attiva) { const g = visita.guida; if (visita.passo(dt) || g !== visita.guida) { tocca = true; ambienta() } else if (!tocca) { const f = visita.fuoco(); if (f) { resa.cerca = false; resa.fuoco = f } } if (taglia && tempo === meta && !via && lama > TAGLIO) { lama = fermo ? TAGLIO : Math.max(TAGLIO, lama - dt * 130); mat.taglio(piano.setComponents(-1, 0, 0, lama / 1000).applyMatrix4(cose.quoteMondo('body'))); if (lama < 150) for (const q of cose.cose.values()) if (q.posa.zone === 'side_r') q.g.visible = false   // senza la sua tasca resterebbe sospeso
       forma = tocca = true } }
-    if (!visita.guida) { oc.update(dt); if (!via && !visita.attiva) piatto() } if (girato) { forma = true; girato = false } sospesa ||= forma; let fatto = false; if (resa.libera) { r.info.reset(); fatto = resa.fotogramma(tocca, sospesa); tocca = sospesa = false }
+    if (!visita.guida) { oc.update(dt); if (!via && !visita.attiva) piatto(); const d = c.position.distanceTo(oc.target); resa.cerca = true; resa.lente = LENTE * d } if (girato) { forma = true; girato = false } sospesa ||= forma; let fatto = false; if (resa.libera) { r.info.reset(); fatto = resa.fotogramma(tocca, sospesa); tocca = sospesa = false }
+    if (fatto && resa.rimbalzi && resa.n > 3 && resa.n < 18) { fermi.push(reale); if (fermi.length === 14 && fermi.sort((a, b) => a - b)[7] > 75) resa.rimbalzi = false } else if (resa.n < 3) fermi.length = 0   // un dispositivo lento rinuncia alla luce rimbalzata, non alla fluidità
     if (fatto) { tempi.push(reale); if (tempi.length > 40) tempi.shift(); fps = 1000 / [...tempi].sort((a, b) => a - b)[tempi.length >> 1] }
     if (!$('punti').hidden) { c.updateMatrixWorld(); punti.aggiorna(c, palco.clientWidth, palco.clientHeight) }
     if (ora - lento > 250) { lento = ora; bottone.textContent = tempo !== meta ? tr('Salta animazione', 'Skip animation') : scritta(aperto()); stato.textContent = resa.finita ? '' : resa.n > 1 ? `${tr('Affino l’immagine', 'Refining the image')} ${Math.round(resa.n / (mobile ? 96 : 192) * 100)}%` : '' }

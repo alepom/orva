@@ -108,6 +108,7 @@ if cosa == 'zaino':     # zaino vuoto, più le parti che l'app muove da sé: tas
     for n in [o.name for o in bpy.data.objects if '_web_' in o.name and o.name.startswith('compression')]: bpy.data.objects.remove(bpy.data.objects[n])
     cuoci(); raddrizza(); alleggerisci(); c = conta(); print('TRIANGOLI', sum(x[0] for x in c), 'oggetti', len(c)); t = time.time()
     for k, varia in (('zaino', False), ('parti', True)): soli = scegli(varia); glb(k, True, True); registro(k, soli)
+    (OUT/'cuciture.json').write_text(json.dumps(orva.CUCITURE, separators=(',', ':'))); print('CUCITURE', {k: sum(len(x) for x in v)//3 for k, v in orva.CUCITURE.items()})
     print(f'GLB {time.time()-t:.1f} s', {p.name: p.stat().st_size for p in OUT.glob('*.glb')})
 elif cosa == 'oggetti':   # ogni oggetto del catalogo per conto suo, centrato sull'origine
     orva.oggetti.prepara(vars(orva)); orva.materiali()

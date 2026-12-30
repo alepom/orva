@@ -16,4 +16,4 @@ for (const f of readdirSync(da).filter(f => f.endsWith('.glb'))) {
   await io.write(a + f, d); const mb = statSync(a + f).size / 1e6; tot += mb; console.log(nome, 'nodi', prima, '→', d.getRoot().listNodes().length, 'primitive', d.getRoot().listMeshes().reduce((n, m) => n + m.listPrimitives().length, 0), mb.toFixed(2), 'MB')
 }
 console.log('totale', tot.toFixed(2), 'MB')
-if (!process.argv[3]) for (const f of readdirSync(da).filter(f => /\.(json|hdr|png)$/.test(f))) copyFileSync(`${da}/${f}`, a + f)
+for (const f of readdirSync(da).filter(f => process.argv[3] ? f === 'cuciture.json' : /\.(json|hdr|png)$/.test(f))) copyFileSync(`${da}/${f}`, a + f)

@@ -106,7 +106,7 @@ def porta(B, M, cop):
     q = g.ricampiona(np.vstack([c, c[:1]]), 1200, False)[0]; y0 = d['min'][1]+14; u = q[(q[:, 1] > y0)]; a = np.arctan2(u[:, 1]-90, u[:, 0]); a = np.where(a < -math.pi/2, a+2*math.pi, a); u = g.ricampiona(u[np.argsort(a)], 420, False)[0]
     p, n = g.sul_fronte(B['f'], u); p, n = g.ammorbidisci(p, 4), g.norma(g.ammorbidisci(n, 10)); F = g.norma(np.cross(g.norma(np.gradient(p, axis=0)), n)); F = F*np.sign((F[:, :2]*(p[:, :2]-[0, 90])).sum(1).mean())
     for lato, s, pad in (('lid', 1, cop), ('door', -1, gr)):
-        g.tubo('dzip_tape_'+lato, p+F*s*2.9+n*.7, n, g.rettangolo(5.6, 1.1, .4, 2), M['nastro'], pad); g.semina('dzip_teeth_'+lato, (p+F*s*1.0+n*1.5)[0 if s > 0 else 1:], n[0 if s > 0 else 1:], 2.6, (1.3, 3.6, 2.0), M['denti'], pad, seg=(5, 8), tondo_=.4)
+        g.tubo('dzip_tape_'+lato, p+F*s*2.9+n*.7, n, g.rettangolo(5.6, 1.1, .4, 2), M['nastro'], pad); g.semina('dzip_teeth_'+lato, (p+F*s*1.0+n*1.5)[0 if s > 0 else 1:], n[0 if s > 0 else 1:], 2.6, (1.55, 3.9, 2.0), M['denti'], pad, testa=(-F*s)[0 if s > 0 else 1:])
         g.tubo('dzip_lip_'+lato, p+F*s*7.2+n*.8, n, [(x, max(w, -.3)) for x, w in g.tondo(2.3, 12, 1.5)], M['fondo'], pad, scala=np.interp(np.arange(420), [0, 10, 409, 419], [.4, 1, 1, .4])); o = u+(F*s*12)[:, :2]; a, b = g.sul_fronte(B['f'], o); g.semina('dzip_stitch_'+lato, g.ammorbidisci(a, 4)+b*.25, g.norma(g.ammorbidisci(b, 6)), 4.2, (2.9, .75, .7), M['filo'], pad)
         # bordino interno: chiude lo spessore fra tessuto e fodera
         w = np.r_[np.roll(np.arange(len(c)), 0)]; k = c-(c-c.mean(0))/np.linalg.norm(c-c.mean(0), axis=1)[:, None]*(-1.0 if s > 0 else 1.0); f, m = g.sul_fronte(B['f'], k); g.tubo('door_binding_'+lato, f-m*1.9, m, g.tondo(1.7, 10, 1.9), M['fodera'], pad, chiuso=True)
