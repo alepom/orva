@@ -128,7 +128,7 @@ def anima_porta():
     gr = bpy.data.objects['door']; gr.rotation_mode = 'XYZ'; fine = g.FORMA['door']['openDegrees']; z0 = a+26
     for f in [0]+list(range(z0-1, b+1)): t = max(0, (f-z0)/(b-z0)); gr.rotation_euler[0] = math.radians(fine*(dolce(t)*.94+.06*math.sin(math.pi*min(1, t))*0+.06*dolce(t))); gr.keyframe_insert('rotation_euler', index=0, frame=f)
     lineare(gr); gr.rotation_euler[0] = 0; p, n, j = g.ANIM['porta']; idx = np.linspace(j, len(p)-1-j, 28).round().astype(int); Q = lambda i: quadro(p[i]+n[i]*.4, p[min(i+2, len(p)-1)]-p[max(i-2, 0)], n[i]); o = bpy.data.objects['slider_door']
-    rigido(o, Q(j), [Q(j)]*2+[Q(i) for i in idx]+[Q(idx[-1])], [0, a]+[a+2+24*k/27 for k in range(28)]+[b])
+    rigido(o, Q(j), [Q(j)]*2+[Q(i) for i in idx]+[Q(idx[-1])], [0, a]+[a+2+24*k/27 for k in range(28)]+[b], origine_di(o.parent))
 
 # ---------------------------------------------------------------- custodie
 def custodie(M, corpo):
@@ -267,10 +267,12 @@ def lineare(d):
 def quadro(p, t, n):
     """Matrice (Blender) del riferimento con origine p, tangente t e normale n in mm."""
     t = g.norma(np.asarray(t, float)); n = np.asarray(n, float); n = g.norma(n-t*(n@t)); l = np.cross(n, t); m = Matrix(np.c_[B3(t)*1000, B3(l)*1000, B3(n)*1000].tolist()).to_4x4(); m.translation = Vector(B3(p)); return m
-def rigido(o, M0, matrici, tempi):
+def rigido(o, M0, matrici, tempi, perno=(0, 0, 0)):
+    """Moto rigido da M0 a ogni matrice. perno: origine del padre in mm, se non è quella dello zaino."""
+    c = Vector(B3(perno))
     o.rotation_mode = 'QUATERNION'; prec = None
     for m, t in zip(matrici, tempi):
-        loc, q, _ = (m @ M0.inverted()).decompose()
+        u = m @ M0.inverted(); loc, q, _ = u.decompose(); loc = u @ c-c
         if prec is not None and prec.dot(q) < 0: q.negate()
         prec = q; o.location = loc; o.rotation_quaternion = q; o.keyframe_insert('location', frame=t); o.keyframe_insert('rotation_quaternion', frame=t)
     lineare(o); o.location = (0, 0, 0); o.rotation_quaternion = (1, 0, 0, 0)

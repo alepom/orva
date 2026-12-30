@@ -252,13 +252,18 @@ def cursore(nome, p, t, n, discesa, nd, M, padre):
     return g
 def zip_diagonale(B, M, padre):
     q = ZA+(ZB-ZA)*np.linspace(0, 1, 90)[:, None]; p, n = sul_fronte(B['f'], q); p, n = ammorbidisci(p, 6), norma(ammorbidisci(n, 12))
+    s0, _ = sul_fronte(B['f'], p[:, :2]); p = p+n*ammorbidisci(np.clip(((s0-p)*n).sum(1), 0, None)[:, None]*np.ones(3), 4)   # sul bordo arrotondato la zip resta sopra la tela
     tubo('diag_tape', p+n*.6, n, rettangolo(11, 1.0, .4, 2), M['nastro'], padre)
     semina('diag_teeth', p+n*1.5, n, 1.5, (1.72, 4.1, 1.9), M['denti'], padre, alterna=.95, testa='alterna')
     L = norma(np.cross(norma(np.gradient(p, axis=0)), n))
     for i, s in enumerate((1, -1)):
         lab = p+L*s*7.4; fine = np.interp(np.arange(90), [0, 5, 84, 89], [.35, 1, 1, .35]); tubo(f'diag_lip{i}', lab-L*(s*3.2*(1-fine))[:, None]+n*.9, n, [(u, max(w, -.3)) for u, w in tondo(2.4, 12, 1.5)], M['guscio'], padre, scala=np.c_[fine, fine])
         o = q+np.array([-(ZB-ZA)[1], (ZB-ZA)[0]])/np.linalg.norm(ZB-ZA)*s*12.5; a, b = sul_fronte(B['f'], o); semina(f'diag_stitch{i}', ammorbidisci(a, 6)+b*.25, b, 4.2, (2.9, .75, .7), M['filo'], padre)
-    for i, k in enumerate((0, -1)): tubo(f'diag_end{i}', [p[k]-L[k]*4.6+n[k]*1.0, p[k]+L[k]*4.6+n[k]*1.0], n[k], [(u, max(w, -.3)) for u, w in tondo(1.5, 10, 1.1)], M['guscio'], padre)
+    d0, d1 = p[0]-p[1], p[-1]-p[-2]
+    for i, (a, b, v) in enumerate(((0, 3, d0), (86, 90, d1))):   # i capi della zip stanno sotto una linguetta cucita
+        g = p[a:b]+n[a:b]*1.7; m = n[a:b]; g = np.vstack([g[:1]+v*.5, g]) if i == 0 else np.vstack([g, g[-1:]+v*.5]); m = np.vstack([m[:1], m]) if i == 0 else np.vstack([m, m[-1:]])
+        tubo(f'diag_end{i}', g, m, rettangolo(14, 2.6, .9, 3), M['guscio'], padre)
+        k = 1 if i == 0 else 87; o = np.linspace(-5.4, 5.4, 9)[:, None]; semina(f'diag_tack{i}', p[k]+L[k]*o+n[k]*3.05, np.repeat(n[k][None], 9, 0), 2.4, (2.0, .75, .7), M['filo'], padre)
     c = 5; t = p[c+1]-p[c]; giu = [(p[c][0]-.5*k/30, p[c][1]-k) for k in np.linspace(5, 34, 12)]; d, nd = sul_fronte(B['f'], giu); cursore('slider_diag', p[c], t, n[c], ammorbidisci(d+nd*3.0, 3), nd, M, padre)
 def affiora(B, prefissi):
     """Alza i vertici che finirebbero sotto la superficie del frontale e si vedrebbero dall'interno."""
